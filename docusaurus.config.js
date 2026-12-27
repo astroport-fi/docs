@@ -1,12 +1,7 @@
 // @ts-check
 // Note: type annotations allow type checking and IDEs autocompletion
 
-// const lightCodeTheme = require('prism-react-renderer/themes/dracula');
-// @ts-ignore
-const lightCodeTheme = require("prism-react-renderer/themes/github");
-const darkCodeTheme = require("prism-react-renderer/themes/dracula");
-
-const theme = require("shiki/themes/nord.json");
+const theme = "nord";
 const { remarkCodeHike } = require("@code-hike/mdx");
 
 /** @type {import('@docusaurus/types').Config} */
@@ -16,7 +11,11 @@ const config = {
   url: "https://docs.astroport.fi",
   baseUrl: "/",
   onBrokenLinks: "throw",
-  onBrokenMarkdownLinks: "warn",
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: "warn",
+    },
+  },
   favicon: "img/favicon.ico",
 
   // GitHub pages deployment config.
@@ -144,8 +143,6 @@ const config = {
       },
     ],
   ],
-
-  themes: ["mdx-v2"],
 
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
@@ -289,10 +286,6 @@ const config = {
           content: "https://docs.astroport.fi/img/global-metadata.png",
         },
       ],
-
-      // prism: {
-      //   darkTheme: darkCodeTheme,
-      // },
     }),
 };
 
