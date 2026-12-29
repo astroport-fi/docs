@@ -203,6 +203,17 @@ textarea {
 
   --docsearch-searchbox-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.15);
 
+  --docsearch-search-button-background: rgba(0, 0, 0, 0.3);
+  --docsearch-search-button-text-color: rgba(255, 255, 255, 0.9);
+  --docsearch-subtle-color: rgba(255, 255, 255, 0.15);
+  --docsearch-secondary-text-color: rgba(255, 255, 255, 0.7);
+  --docsearch-icon-color: rgba(255, 255, 255, 0.7);
+  --docsearch-background-color: rgba(0, 0, 0, 0.3);
+  --docsearch-key-background: rgba(0, 0, 0, 0.3);
+  --docsearch-key-color: rgba(255, 255, 255, 0.7);
+  --docsearch-hit-highlight-color: rgba(255, 255, 255, 0.15);
+  --docsearch-soft-primary-color: rgba(255, 255, 255, 0.15);
+
   /* --docsearch-text-color: black; */
 }
 
