@@ -4,7 +4,7 @@ sidebar_position: 13
 
 # Access Controls and Permissions
 
-This page describes who controls the Astroport contracts under long-term support (LTS). It was checked against on-chain state on 2026-11-04.
+This page describes who controls the Astroport contracts under long-term support (LTS).
 
 ## Control model
 
@@ -20,7 +20,7 @@ Token governance is retired: there are no ASTRO, xASTRO or vxASTRO votes and no 
 - The Contributors DAO is the wasm admin of the protocol owner on its chain (and of itself).
 - The protocol owner (Assembly or satellite) is the `owner` and the wasm admin of almost every other Astroport contract on its chain.
 - The emergency multisigs stay as emergency owners. On Terra, the satellite's `emergency_owner` is the Terra emergency multisig. On both chains the emergency multisig owns the native coin registry and the builder unlock contract.
-- The Development Fund DAOs pay for infrastructure and security. Their admin is the Contributors DAO. The Terra Development Fund receives 50% of Terra fees from the Maker.
+- The Development Fund DAOs pay for infrastructure and security. Their admin is the Contributors DAO. The Terra Development Fund receives 40% of Terra fees from the Maker.
 
 ## Who admins what
 
@@ -40,7 +40,7 @@ Token governance is retired: there are no ASTRO, xASTRO or vxASTRO votes and no 
 | Vesting | Assembly | Assembly |
 | Treasury (`astroport-whitelist`) | Assembly | Assembly is the whitelist admin |
 | Native coin registry | Assembly | Emergency multisig |
-| ASTRO converter pool | Assembly | |
+| Legacy ASTRO converter pool (closed) | Assembly | |
 | Builder unlock | Emergency multisig | Emergency multisig |
 | xASTRO payout | none (can't be migrated) | Assembly |
 | Liquidity manager | none | no owner |
@@ -53,16 +53,18 @@ Token governance is retired: there are no ASTRO, xASTRO or vxASTRO votes and no 
 | :-- | :-- | :-- |
 | Satellite | Contributors DAO | |
 | Factory | Satellite | Satellite |
-| Pools created by the factory | Satellite | Factory owner (stableswap and PCL pools can also have their own owner) |
+| Pools created by the factory | Satellite | Factory owner (stableswap, PCL and LSD pools can also have their own owner) |
 | Router 2.0.0 | Contributors DAO | no owner |
 | Router 1.3.1 | Satellite | no owner |
 | Maker | Satellite | Satellite |
+| Terra ASTRO converter | Satellite | Satellite (guardians can pause) |
 | yASTRO | Satellite | Satellite (also the CW20 marketing address) |
 | Incentives | Satellite | Satellite |
+| Pool rewards distributor | Satellite | Satellite |
 | Vesting | Satellite | Satellite |
 | Treasury (`cw1-whitelist`) | Satellite | Satellite is the only admin |
 | Native coin registry | Satellite | Emergency multisig |
-| ASTRO CW20 (legacy), ASTRO converter pool | Satellite | |
+| ASTRO CW20 (legacy), legacy ASTRO converter pool (closed) | Satellite | |
 | xASTRO payout | none (can't be migrated) | Satellite |
 | Liquidity manager | none | no owner |
 | Builder unlock (moved to Neutron) | Emergency multisig | |
@@ -76,8 +78,9 @@ What each owner can change. Contracts not listed have no owner-only configuratio
 ### Factory
 
 - Change `token_code_id`, `fee_address` (the Maker), `generator_address` (the Incentives contract), `whitelist_code_id` and `coin_registry_address`.
-- Add or update a pool type's configuration: `code_id`, fees (`total_fee_bps`, `maker_fee_bps`), `is_disabled`, `is_generator_disabled` and `permissioned`.
+- Add or update a pool type's configuration: `code_id`, fees (`total_fee_bps`, `maker_fee_bps`), `is_disabled`, `is_generator_disabled`, `permissioned` and, on Terra, `whitelist` (the addresses allowed to create pools of a permissioned type).
 - Deregister a pool (this also deactivates it in Incentives).
+- Register (`register`, Terra 1.11.0) a pool that was instantiated outside the factory, after checking that the pool is configured with this factory and its pool type is configured. Only the owner can call it.
 - Transfer ownership (two-step).
 
 See [Factory](./factory).
@@ -87,6 +90,7 @@ See [Factory](./factory).
 - Constant product pools: fee sharing, through `update_config`, by the factory owner.
 - Stableswap pools: amplification changes and fee sharing, by the pool owner or the factory owner.
 - PCL pools: parameter updates and fee sharing, by the pool owner or the factory owner.
+- Liquid Staking (LSD) pools: amplification changes and `fee_bps`, by the pool owner or the factory owner.
 - Exit-only pools: nothing. They only accept balanced withdrawals. See [Exit-only pools](./swap-pairs/exit-only-pools).
 
 ### Maker
@@ -98,6 +102,14 @@ See [Factory](./factory).
 
 `collect` and `seize` are permissionless today. See [Maker](./tokenomics/maker).
 
+### Terra ASTRO converter
+
+- `pause`: the owner or any guardian can pause conversions.
+- `unpause`, `update_config` (`conversion_end`, `max_convertible` and the guardian list) and `change_denom_admin` (hands the Terra native ASTRO denom admin to another address, after which the converter can't mint): owner only.
+- Transfer ownership (two-step).
+
+`convert`, `swap` and `burn` are permissionless. See [ASTRO Token](./token).
+
 ### yASTRO
 
 - Reward denoms (at most 5 ever, never ASTRO), the unbonding period (at most 28 days, for new unbondings), the Incentives address and `min_lp_staked`.
@@ -108,11 +120,18 @@ See [yASTRO](./tokenomics/yastro).
 ### Incentives
 
 - `update_config`: ASTRO token, vesting contract, generator controller, guardian, incentivization fee and token transfer gas limit.
-- `update_fee_exemptions` (Terra 1.5.0): senders that don't pay the incentivization fee.
+- `update_fee_exemptions` (Terra `astroport-incentives` 1.5.1): senders that don't pay the incentivization fee, such as the yASTRO contract and the Pool rewards distributor.
 - `update_blocked_tokens_list` (owner or guardian), `remove_reward_from_pool`, `claim_orphaned_rewards`.
 - `setup_pools` and `set_tokens_per_second` control ASTRO emissions, which are zero.
 
 See [Incentives](./tokenomics/incentives).
+
+### Pool rewards distributor
+
+- `update_config`: the Incentives contract, the list of pools and their weights, and `min_lp_staked`.
+- Transfer ownership (two-step).
+
+`distribute` is permissionless. The contract splits the reward denom it holds across the configured pools by weight and schedules each pool's part in Incentives. See [Incentives](./tokenomics/incentives).
 
 ### Vesting
 
@@ -133,4 +152,5 @@ There is no global pause in the Astroport contracts. The tools available to the 
 
 - disable a pool type or deregister a pool in the factory;
 - restrict `collect` on a Maker to an allowlist (`collectors`);
-- migrate a contract through its wasm admin, as was done after the September 2026 incident: xASTRO staking was paused and retired (`astroport-staking` 2.3.3) and the six drained Neutron pools were migrated to `astroport-pair-exit-only`, which only allows balanced withdrawals.
+- pause conversions on the Terra ASTRO converter (owner or guardian);
+- migrate a contract through its wasm admin, for example retiring a contract, or migrating a pool to `astroport-pair-exit-only`, which only allows balanced withdrawals.

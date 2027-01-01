@@ -55,6 +55,10 @@ const learnContent = [
         href: "../../../../docs/learn/astro-pools/stableswap-pools",
         label: "Stableswap Pools",
       },
+      {
+        href: "../../../../docs/learn/astro-pools/liquid-staking-pools",
+        label: "Liquid Staking Pools",
+      },
     ],
   },
   {

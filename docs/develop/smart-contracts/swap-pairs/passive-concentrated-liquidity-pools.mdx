@@ -20,7 +20,7 @@ PCL pools are a custom pool type (`{"custom": "concentrated"}`) and hold two ass
 - **contract.rs:** https://github.com/astroport-fi/astroport-core/blob/main/contracts/pair_concentrated/src/contract.rs
 - **pair_concentrated.rs:** https://github.com/astroport-fi/astroport-core/blob/main/packages/astroport/src/pair_concentrated.rs
 - **Tests:** https://github.com/astroport-fi/astroport-core/tree/main/contracts/pair_concentrated/tests
-- **Version documented:** `astroport-pair-concentrated` 4.3.0 (astroport-core main). Pools created at different times can run older versions; a pool's cw2 `contract_info` shows its version.
+- **Version documented:** `astroport-pair-concentrated` 4.5.0 (astroport-core main). Pools created at different times can run older versions; a pool's cw2 `contract_info` shows its version.
 
 ## InstantiateMsg
 
@@ -37,7 +37,7 @@ Pools are instantiated by the [factory](../factory.mdx#create_pair), not directl
   "asset_infos": [
     {
       "native_token": {
-        "denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995"
+        "denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro"
       }
     },
     {
@@ -48,7 +48,7 @@ Pools are instantiated by the [factory](../factory.mdx#create_pair), not directl
   ],
   "token_code_id": 69,
   "factory_addr": "terra14x9fr055x5hvr48hzy2t4q7kvjvfttsvxusa4xsdcy702mnzsvuqprer8r",
-  "init_params": "eyJhbXAiOiIxMCIsImdhbW1hIjoiMC4wMDAxNDUiLCJtaWRfZmVlIjoiMC4wMDI2Iiwib3V0X2ZlZSI6IjAuMDQ1IiwiZmVlX2dhbW1hIjoiMC4wMDAyMyIsInJlcGVnX3Byb2ZpdF90aHJlc2hvbGQiOiIwLjAwMDAwMiIsIm1pbl9wcmljZV9zY2FsZV9kZWx0YSI6IjAuMDAwMTQ2IiwicHJpY2Vfc2NhbGUiOiIwLjAxIiwibWFfaGFsZl90aW1lIjo2MDAsInRyYWNrX2Fzc2V0X2JhbGFuY2VzIjpmYWxzZSwiZmVlX3NoYXJlIjpudWxsLCJhbGxvd2VkX3hjcF9wcm9maXRfZHJvcCI6bnVsbCwieGNwX3Byb2ZpdF9sb3NzZXNfdGhyZXNob2xkIjpudWxsfQ=="
+  "init_params": "eyJhbXAiOiIxMCIsImdhbW1hIjoiMC4wMDAxNDUiLCJtaWRfZmVlIjoiMC4wMDI2Iiwib3V0X2ZlZSI6IjAuMDQ1IiwiZmVlX2dhbW1hIjoiMC4wMDAyMyIsInJlcGVnX3Byb2ZpdF90aHJlc2hvbGQiOiIwLjAwMDAwMiIsIm1pbl9wcmljZV9zY2FsZV9kZWx0YSI6IjAuMDAwMTQ2IiwicHJpY2Vfc2NhbGUiOiIwLjAxIiwibWFfaGFsZl90aW1lIjo2MDAsInRyYWNrX2Fzc2V0X2JhbGFuY2VzIjpmYWxzZSwiZmVlX3NoYXJlIjpudWxsfQ=="
 }
 ```
 
@@ -94,9 +94,7 @@ The values below are an example only.
   "price_scale": "0.01",
   "ma_half_time": 600,
   "track_asset_balances": false,
-  "fee_share": null,
-  "allowed_xcp_profit_drop": null,
-  "xcp_profit_losses_threshold": null
+  "fee_share": null
 }
 ```
 
@@ -114,8 +112,6 @@ pub struct ConcentratedPoolParams {
     pub ma_half_time: u64,
     pub track_asset_balances: Option<bool>,
     pub fee_share: Option<FeeShareConfig>,
-    pub allowed_xcp_profit_drop: Option<Decimal>,
-    pub xcp_profit_losses_threshold: Option<Decimal>,
 }
 ```
 
@@ -134,8 +130,6 @@ pub struct ConcentratedPoolParams {
 | [`ma_half_time`](focus://json#10) | `u64` | Half-time of the internal price oracle, in seconds |
 | [`track_asset_balances`](focus://json#11) | `Option<bool>` | Record asset balances per block. Can't be turned off later |
 | [`fee_share`](focus://json#12) | `Option<FeeShareConfig>` | Fee sharing: `{ "bps": u16, "recipient": Addr }` |
-| [`allowed_xcp_profit_drop`](focus://json#13) | `Option<Decimal>` | Allowed drop of xCP profit on each repeg attempt |
-| [`xcp_profit_losses_threshold`](focus://json#14) | `Option<Decimal>` | Cap on total xCP profit losses |
 
 </CH.Section>
 
@@ -229,7 +223,7 @@ Deposits assets into the pool and mints LP tokens. Native assets are attached to
       {
         "info": {
           "native_token": {
-            "denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995"
+            "denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro"
           }
         },
         "amount": "1000000"
@@ -336,7 +330,7 @@ Swaps a native offer asset, attached as funds. For a CW20 offer asset use [`rece
     "offer_asset": {
       "info": {
         "native_token": {
-          "denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995"
+          "denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro"
         }
       },
       "amount": "1000000"
@@ -413,8 +407,8 @@ pub struct UpdatePoolParams {
     pub repeg_profit_threshold: Option<Decimal>,
     pub min_price_scale_delta: Option<Decimal>,
     pub ma_half_time: Option<u64>,
-    pub allowed_xcp_profit_drop: Option<Decimal>,
-    pub xcp_profit_losses_threshold: Option<Decimal>,
+    pub min_trade_size: Option<[Decimal; 2]>,
+    pub repeg_profit_floor: Option<Decimal>,
 }
 
 #[cw_serde]
@@ -433,7 +427,7 @@ pub struct PromoteParams {
 
 | **Variants** | **Description** |
 | ----------- | ----------- |
-| `update { ... }` | Changes the fee parameters, `repeg_profit_threshold`, `min_price_scale_delta`, `ma_half_time` and the xCP profit limits immediately. Every field is optional |
+| `update { ... }` | Changes the fee parameters, `repeg_profit_threshold`, `min_price_scale_delta`, `ma_half_time`, `min_trade_size` and `repeg_profit_floor` immediately. Every field is optional |
 | `promote { next_amp, next_gamma, future_time }` | Moves amp and gamma gradually to the new values, reached at `future_time` |
 | `stop_changing_amp_gamma {}` | Stops an amp/gamma change and keeps the current values |
 | `enable_fee_share { fee_share_bps, fee_share_address }` | Sends `fee_share_bps` of each swap's fee to `fee_share_address`. Greater than 0 and at most 1000 (10%) |
@@ -547,7 +541,7 @@ Pair {},
   "asset_infos": [
     {
       "native_token": {
-        "denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995"
+        "denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro"
       }
     },
     {
@@ -608,7 +602,7 @@ Pool {},
     {
       "info": {
         "native_token": {
-          "denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995"
+          "denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro"
         }
       },
       "amount": "1000000000"
@@ -792,7 +786,7 @@ Simulates a swap and returns the amount received, the spread and the commission.
     "offer_asset": {
       "info": {
         "native_token": {
-          "denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995"
+          "denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro"
         }
       },
       "amount": "1000000"
@@ -867,7 +861,7 @@ Simulates a swap from the ask side: returns the offer amount needed to receive `
   "reverse_simulation": {
     "offer_asset_info": {
       "native_token": {
-        "denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995"
+        "denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro"
       }
     },
     "ask_asset": {
@@ -964,7 +958,7 @@ CumulativePrices {},
     {
       "info": {
         "native_token": {
-          "denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995"
+          "denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro"
         }
       },
       "amount": "1000000000"
@@ -983,7 +977,7 @@ CumulativePrices {},
     [
       {
         "native_token": {
-          "denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995"
+          "denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro"
         }
       },
       {
@@ -1001,7 +995,7 @@ CumulativePrices {},
       },
       {
         "native_token": {
-          "denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995"
+          "denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro"
         }
       },
       "987654321"
@@ -1130,6 +1124,28 @@ LpPrice {},
 
 </CH.Section>
 
+### `repeg_profit_floor`
+
+Returns the share of the pool's accumulated profit which repegging must leave to LPs, as a `Decimal`. Defaults to `0.5` and can be changed with `update_config`.
+
+<CH.Section>
+<CH.Code>
+
+```json json
+{
+  "repeg_profit_floor": {}
+}
+```
+
+```rust pair_concentrated.rs
+#[returns(Decimal)]
+RepegProfitFloor {},
+```
+
+</CH.Code>
+
+</CH.Section>
+
 ### `asset_balance_at`
 
 Returns the pool's balance of an asset just before the given block height, or `null` if balances weren't tracked then. Balances are only tracked if the pool was created with `track_asset_balances` set.
@@ -1142,7 +1158,7 @@ Returns the pool's balance of an asset just before the given block height, or `n
   "asset_balance_at": {
     "asset_info": {
       "native_token": {
-        "denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995"
+        "denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro"
       }
     },
     "block_height": "22948000"
@@ -1181,7 +1197,7 @@ Returns the amount of LP tokens a deposit would mint, as a `Uint128`.
       {
         "info": {
           "native_token": {
-            "denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995"
+            "denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro"
           }
         },
         "amount": "1000000"

@@ -10,32 +10,36 @@ Traders pay a fee on every swap, in the token they sell. Part of the fee stays i
 
 ## Pool fees
 
-The defaults below are the factory settings for new pools on Terra and Neutron. Individual pools can have their own fee parameters.
+The defaults below are the factory settings for new pools. Individual pools can have their own fee parameters.
 
-### Constant product pools
+### Constant product (`xyk`) pools
 
-The fee is 0.3%:
+The fee is 0.30%:
 
-- 0.2% (2/3 of the fee) goes to the pool's LPs. It stays in the pool, which increases the number of tokens LPs can redeem when they withdraw.
-- 0.1% (1/3 of the fee) goes to the Maker.
+- 0.20% (2/3 of the fee) goes to the pool's LPs on both Terra and Neutron. It stays in the pool, which increases the number of tokens LPs can redeem when they withdraw.
+- 0.10% (1/3 of the fee) goes to the Maker, on both Terra and Neutron.
 
-### Passive concentrated liquidity (PCL) pools
-
-The fee is variable and depends on the pool's parameters (for example 0.26% to 0.45%, or lower for liquid staking pairs):
-
-- 50% of the fee goes to the pool's LPs, as above.
-- 50% of the fee goes to the Maker.
-
-### Stableswap pools
+### Stableswap (`stable`) pools
 
 The fee is 0.05%:
 
-- 0.025% (1/2 of the fee) goes to the pool's LPs.
-- 0.025% (1/2 of the fee) goes to the Maker.
+- On Terra, 2/3 of the fee goes to the pool's LPs and 1/3 goes to the Maker.
+- On Neutron, 1/2 of the fee goes to the pool's LPs and 1/2 goes to the Maker.
+
+### Liquid staking (LST / `lsd`) pools
+
+The fee is 0.05% by default and can be configured per pool up to 1.00%. On Terra, 2/3 of the fee goes to the pool's LPs and 1/3 goes to the Maker. See [Liquid Staking Pools](../astro-pools/liquid-staking-pools).
+
+### Passive concentrated liquidity (PCL) pools
+
+The fee is variable and depends on the pool's parameters, from its `mid_fee` to its `out_fee` (for example 0.26% to 0.45%):
+
+- On Terra, 2/3 of the fee goes to the pool's LPs and 1/3 goes to the Maker.
+- On Neutron, 1/2 of the fee goes to the pool's LPs and 1/2 goes to the Maker.
 
 ### Withdraw-only pools
 
-The six Neutron pools made withdraw-only after the September 2026 incident don't accept swaps, so they don't earn or pay fees.
+Withdraw-only pools don't accept swaps, so they don't earn or pay fees.
 
 ## Where the Maker's share goes
 
@@ -43,7 +47,7 @@ Each Maker collects the fees its pools sent it, converts them along a set of rou
 
 ### Neutron
 
-The Neutron Maker converts fees into NTRN, then buys ASTRO with 100% of it and deposits it into the ASTRO burner, which burns it. Neutron fees are burn only.
+The Neutron Maker converts fees into NTRN, then buys Neutron ASTRO with 100% of it and deposits it into the ASTRO burner, which burns it. Neutron fees are burn only.
 
 ### Terra
 
@@ -51,8 +55,9 @@ The Terra Maker converts fees into USDC.inj, then splits them:
 
 | Share | Destination |
 |---|---|
-| 25% | Bought into ASTRO and sent over IBC to the ASTRO burner on Neutron, which burns it |
-| 25% | Deposited into [yASTRO](../yastro) and streamed to yASTRO stakers over the following week |
-| 50% | Sent to the Terra Astroport Development Fund (infrastructure and security) |
+| 20% | Buys Terra native ASTRO and burns it directly on Terra through the converter's `burn` endpoint |
+| 20% | Buys LUNA for protocol and LP incentives. It is routed to the Contributors DAO, and the Pool Rewards Distributor contract is available to stream LUNA incentives to pools |
+| 20% | Deposited into [yASTRO](../yastro) and streamed to yASTRO stakers in USDC.inj over the following week |
+| 40% | Sent to the Terra Astroport Development Fund (infrastructure and security) |
 
 See [Long-Term Support](../long-term-support#where-fees-go) for more context, and the [Maker](/docs/develop/smart-contracts/tokenomics/maker) and [ASTRO burner](/docs/develop/smart-contracts/tokenomics/astro-burner) contract references for details.

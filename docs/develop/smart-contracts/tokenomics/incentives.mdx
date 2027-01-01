@@ -14,20 +14,20 @@ Under long-term support:
 
 - **There are no ASTRO emissions.** `astro_per_second` is 0, there is no generator controller, and every Vesting schedule that funded emissions has ended. The emissions endpoints (`setup_pools`, `set_tokens_per_second`) are owner-only and unused.
 - **Anyone can add external incentive schedules** to any pool registered in the factory, in any token that isn't blocked. A schedule that adds a reward token new to the pool pays the incentivization fee.
-- **[yASTRO](./yastro) forwards pools' yASTRO rewards here** (`forward_pool_rewards`) as one-week schedules for the pools' LP stakers. On Terra, yASTRO is exempt from the incentivization fee.
+- **[yASTRO](./yastro) forwards pools' yASTRO rewards here** (`forward_pool_rewards`) as one-week schedules for the pools' LP stakers. On Terra, yASTRO and the Pool Rewards Distributor are exempt from the incentivization fee.
 
 The legacy Generator 2.3.2 contracts still exist on both chains, but emissions ended and they are not part of the protocol. See the [Retired](../contract-addresses#retired) addresses.
 
 ## Links
 
-- **Terra Address:** [terra1eywh4av8sln6r45pxq45ltj798htfy0cfcf7fy3pxc2gcv6uc07se4ch9x](https://terrasco.pe/mainnet/address/terra1eywh4av8sln6r45pxq45ltj798htfy0cfcf7fy3pxc2gcv6uc07se4ch9x) (`astroport-incentives` 1.5.0)
+- **Terra Address:** [terra1eywh4av8sln6r45pxq45ltj798htfy0cfcf7fy3pxc2gcv6uc07se4ch9x](https://terrasco.pe/mainnet/address/terra1eywh4av8sln6r45pxq45ltj798htfy0cfcf7fy3pxc2gcv6uc07se4ch9x) (`astroport-incentives` 1.5.1)
 - **Neutron Address:** [neutron173fd8wpfzyqnfnpwq2zhtgdstujrjz2wkprkjfr6gqg4gknctjyq6m3tch](https://neutron.celat.one/neutron-1/contracts/neutron173fd8wpfzyqnfnpwq2zhtgdstujrjz2wkprkjfr6gqg4gknctjyq6m3tch) (`astroport-incentives` 1.4.0)
 - **Contract Repo:** https://github.com/astroport-fi/astroport-core/tree/main/contracts/tokenomics/incentives
 - **execute.rs:** https://github.com/astroport-fi/astroport-core/blob/main/contracts/tokenomics/incentives/src/execute.rs
 - **incentives.rs:** https://github.com/astroport-fi/astroport-core/blob/main/packages/astroport/src/incentives.rs
 - **Tests:** https://github.com/astroport-fi/astroport-core/tree/main/contracts/tokenomics/incentives/tests
 
-Fee exemptions (`update_fee_exemptions`, the `fee_exemptions` query and the `sender` field of `is_fee_expected`) were added in 1.5.0, so they exist on Terra only. Everything else on this page applies to both chains.
+Incentives 1.5.1 adds stricter saturating reward conversions and reward token validation. Fee exemptions (`update_fee_exemptions`, the `fee_exemptions` query and the `sender` field of `is_fee_expected`) were added in 1.5.0, so they exist on Terra 1.5.x only; yASTRO and the Pool Rewards Distributor are on the exemption list. Everything else on this page applies to both chains.
 
 ## Concepts
 
@@ -47,7 +47,7 @@ No fee is due when:
 
 - the pool already has the reward token,
 - the reward is ASTRO,
-- the sender is on the fee exemption list (Terra 1.5.0 only; yASTRO is on it).
+- the sender is on the fee exemption list (Terra 1.5.x only; yASTRO and the Pool Rewards Distributor are on it).
 
 Use [`is_fee_expected`](#is_fee_expected) to check before sending.
 
@@ -68,14 +68,14 @@ Rewards that accrue while nobody is staked in a pool are "orphaned". The owner c
             "factory": "terra14x9fr055x5hvr48hzy2t4q7kvjvfttsvxusa4xsdcy702mnzsvuqprer8r",
             "astro_token": {
                 "native_token": {
-                    "denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995"
+                    "denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro"
                 }
             },
             "vesting_contract": "terra1qyuarnzcc6uuft9n9mltraprreke4v8gvxd8u3nslngxhflhru9qw34nc3",
             "incentivization_fee_info": {
                 "fee_receiver": "terra1ygcvxp9s054q8u2q4hvl52ke393zvgj0sllahlycm4mj8dm96zjsa45rzk",
                 "fee": {
-                    "denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995",
+                    "denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro",
                     "amount": "1500000000"
                 }
             },
@@ -262,7 +262,7 @@ Same as `incentivize` for several pools in one call. Takes a list of `[lp_token,
 | Message | Who | What |
 | :-- | :-- | :-- |
 | `update_config { astro_token?, vesting_contract?, generator_controller?, guardian?, incentivization_fee_info?, token_transfer_gas_limit? }` | owner | Changes general settings. `token_transfer_gas_limit` is between 400,000 and 1,500,000 |
-| `update_fee_exemptions { add, remove }` | owner | Adds or removes senders that never pay the incentivization fee. Terra 1.5.0 only |
+| `update_fee_exemptions { add, remove }` | owner | Adds or removes senders that never pay the incentivization fee. Terra 1.5.x only |
 | `update_blocked_tokens_list { add, remove }` | owner or guardian | Blocked tokens can't be used as rewards, and pools containing them can't get ASTRO emissions |
 | `remove_reward_from_pool { lp_token, reward, bypass_upcoming_schedules, receiver }` | owner | Removes a reward token from a pool and sends its remaining rewards to `receiver` |
 | `claim_orphaned_rewards { limit?, receiver }` | owner | Sends orphaned rewards to `receiver` |
@@ -271,13 +271,14 @@ Same as `incentivize` for several pools in one call. Takes a list of `[lp_token,
 | `deactivate_blocked_pools {}` | anyone | Removes active pools whose pair type is blocked |
 | `propose_new_owner`, `drop_ownership_proposal`, `claim_ownership` | owner / proposed owner | Two-step ownership transfer |
 
-On Terra, yASTRO is exempt from the fee:
+On Terra, yASTRO and the Pool Rewards Distributor are exempt from the fee:
 
 ```json
 {
     "update_fee_exemptions": {
         "add": [
-            "terra1fe8uj96z7f4jfsnkrdxhchxdhdtx8alr9zjqze76hm2ga6tpxjjq5rdjw7"
+            "terra1fe8uj96z7f4jfsnkrdxhchxdhdtx8alr9zjqze76hm2ga6tpxjjq5rdjw7",
+            "terra1q6lsf3wvzkudfkfqcmyde4ffhle7mla6tclfg60wwnw83tsvjcjsrqv90s"
         ],
         "remove": []
     }
@@ -297,7 +298,7 @@ Returns the contract configuration. Live Terra response:
     "generator_controller": null,
     "astro_token": {
         "native_token": {
-            "denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995"
+            "denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro"
         }
     },
     "astro_per_second": "0",
@@ -307,7 +308,7 @@ Returns the contract configuration. Live Terra response:
     "incentivization_fee_info": {
         "fee_receiver": "terra1ygcvxp9s054q8u2q4hvl52ke393zvgj0sllahlycm4mj8dm96zjsa45rzk",
         "fee": {
-            "denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995",
+            "denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro",
             "amount": "1500000000"
         }
     },
@@ -396,7 +397,7 @@ The schedules of one reward token in a pool: `rps`, `start_ts` and `end_ts` for 
 
 ### `is_fee_expected`
 
-Whether adding a schedule of `reward` to the pool would pay the incentivization fee. Returns a `bool`. Pass `sender` to account for fee exemptions (Terra 1.5.0 only).
+Whether adding a schedule of `reward` to the pool would pay the incentivization fee. Returns a `bool`. Pass `sender` to account for fee exemptions (Terra 1.5.x only).
 
 ```json
 {
@@ -410,7 +411,7 @@ Whether adding a schedule of `reward` to the pool would pay the incentivization 
 
 ### `fee_exemptions`
 
-The addresses that don't pay the incentivization fee, paginated (Terra 1.5.0 only). On Terra it returns `["terra1fe8uj96z7f4jfsnkrdxhchxdhdtx8alr9zjqze76hm2ga6tpxjjq5rdjw7"]` (yASTRO).
+The addresses that don't pay the incentivization fee, paginated (Terra 1.5.x only). On Terra the list includes yASTRO (`terra1fe8uj96z7f4jfsnkrdxhchxdhdtx8alr9zjqze76hm2ga6tpxjjq5rdjw7`) and the Pool Rewards Distributor (`terra1q6lsf3wvzkudfkfqcmyde4ffhle7mla6tclfg60wwnw83tsvjcjsrqv90s`).
 
 ```json
 {

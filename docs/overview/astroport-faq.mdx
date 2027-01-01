@@ -15,19 +15,13 @@ Find some of the most frequently asked questions around Astroport. Do you still 
 ### What does long-term support (LTS) mean?
 
 <Admonition type="info" title="NOTE">
-    The Astroport contracts on Terra and Neutron and the app at app.astroport.fi stay live. Security fixes come first, and no new features are planned beyond what LTS needs. Governance is retired and there are no ASTRO emissions. Protocol fees go to ASTRO burns, yASTRO stakers and the Development Fund. Read more in [Long-Term Support](/docs/learn/long-term-support).
+    Astroport's active deployment on Terra (`phoenix-1`) and the app at app.astroport.fi stay live, while Neutron (`neutron-1`) is being deprecated. Security fixes come first, and no new features are planned beyond what LTS needs. Governance is retired and there are no ASTRO emissions. Protocol fees go to ASTRO burns, LP incentives, yASTRO stakers and the Development Fund. Read more in [Long-Term Support](/docs/learn/long-term-support).
 </Admonition>
 
 ### Which chains does Astroport support?
 
 <Admonition type="info" title="NOTE">
-    Terra (phoenix-1) and Neutron (neutron-1). Sei, Injective, Osmosis and Terra Classic are no longer supported by Astroport.
-</Admonition>
-
-### What happened on Neutron in September 2026?
-
-<Admonition type="info" title="NOTE">
-    On 2026-09-22, a Neutron governance proposal (Neutron prop 9) took control of eight Astroport contracts on Neutron and drained 370.3M ASTRO from xASTRO staking, plus the assets of six pools. Neutron halted and restarted on 2026-09-25, and the funds were returned to a recovery multisig. The recovery was completed by 2026-11-03. See [Long-Term Support](/docs/learn/long-term-support#september-2026-neutron-incident-and-recovery).
+    Terra (`phoenix-1`) is Astroport's active deployment. Neutron (`neutron-1`) is being deprecated — Neutron LPs should withdraw liquidity and Neutron ASTRO holders should bridge to Terra and convert 1:1 to Terra native ASTRO before 2027-07-15 00:00 UTC. Sei, Injective, Osmosis and Terra Classic are no longer supported by Astroport.
 </Admonition>
 
 ### Who runs Astroport now?
@@ -41,19 +35,7 @@ Find some of the most frequently asked questions around Astroport. Do you still 
 ### What happened to my xASTRO?
 
 <Admonition type="info" title="NOTE">
-    xASTRO is retired. It has no value and can't be redeemed, and xASTRO staking no longer accepts deposits or withdrawals. Every wallet that held xASTRO before the incident was paid in ASTRO instead.
-</Admonition>
-
-### At what rate were xASTRO holders paid?
-
-<Admonition type="info" title="NOTE">
-    1.3402 ASTRO per xASTRO: exactly 370,318,691.388430 ASTRO / 276,322,268.374898 xASTRO, the rate at Neutron block 61,633,114, before the incident. Terra balances were taken at Terra block 22,948,000.
-</Admonition>
-
-### Do I need to claim my xASTRO payout?
-
-<Admonition type="info" title="NOTE">
-    No. The payouts were sent automatically and are finished: 1,788 wallets on Neutron received 327.3M ASTRO (including refunds of 4.99M ASTRO to people who deposited after the incident) and 57 wallets on Terra received 47.9M ASTRO. xASTRO held through contracts (vaults, LP positions, ve3, Eclipse) was looked through and paid to the underlying wallets. DAOs were paid at their own addresses.
+    xASTRO is retired. It has no value and can't be redeemed, and xASTRO staking no longer accepts deposits or withdrawals. ASTRO staking today is [yASTRO](/docs/learn/yastro) on Terra.
 </Admonition>
 
 ### What about vxASTRO?
@@ -67,7 +49,7 @@ Find some of the most frequently asked questions around Astroport. Do you still 
 ### What is yASTRO?
 
 <Admonition type="info" title="NOTE">
-    yASTRO is staked ASTRO on Terra. Stake ASTRO at [app.astroport.fi/yastro](https://app.astroport.fi/yastro) and receive yASTRO 1:1. Each week a quarter of Terra's protocol fees is paid to yASTRO holders in USDC.inj. yASTRO has no governance role. See [yASTRO](/docs/learn/yastro).
+    yASTRO is staked ASTRO on Terra. Stake Terra native ASTRO at [app.astroport.fi/yastro](https://app.astroport.fi/yastro) and receive yASTRO 1:1. Each week 20% of Terra's protocol fees is paid to yASTRO holders in USDC.inj. yASTRO has no governance role. See [yASTRO](/docs/learn/yastro).
 </Admonition>
 
 ### How are yASTRO rewards paid?
@@ -93,7 +75,7 @@ Find some of the most frequently asked questions around Astroport. Do you still 
 ### What is the ASTRO supply?
 
 <Admonition type="info" title="NOTE">
-    The supply started at 1,000,000,000 ASTRO and was 696,235,077.66 ASTRO on 2026-11-04. It only goes down: ASTRO can't be minted anymore (the denom admin is the ASTRO burner contract, which can only burn), and protocol fees buy and burn ASTRO. See [Supply and Allocation](/docs/learn/astro-tokenomics/allocation).
+    The supply started at 1,000,000,000 ASTRO and only goes down. No new ASTRO can be minted (the Neutron denom's admin is the ASTRO burner contract, which can only burn), protocol fees continuously buy and burn ASTRO, and converting bridged Neutron ASTRO to Terra native ASTRO is supply-neutral: the bridged token is burned and the same amount is minted on Terra. See [Supply and Allocation](/docs/learn/astro-tokenomics/allocation).
 </Admonition>
 
 ### Are there still ASTRO emissions?
@@ -111,7 +93,7 @@ Find some of the most frequently asked questions around Astroport. Do you still 
 ### Which ASTRO do I need on Terra?
 
 <Admonition type="info" title="NOTE">
-    The IBC ASTRO from Neutron (`ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995`). The old ASTRO CW20 on Terra is legacy, and converting it to IBC ASTRO no longer works.
+    Terra native ASTRO (`factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro`). This is the canonical ASTRO on Terra and the one you stake as [yASTRO](/docs/learn/yastro). Bridged Neutron ASTRO (`ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995`) converts 1:1, one way, into Terra native ASTRO through the Terra ASTRO converter until 2027-07-15 00:00 UTC. The legacy ASTRO CW20 on Terra can't be converted and can't be staked.
 </Admonition>
 
 ### What is the difference between ASTROC and ASTRO?
@@ -143,7 +125,7 @@ Find some of the most frequently asked questions around Astroport. Do you still 
 ### What is a withdraw-only pool?
 
 <Admonition type="info" title="NOTE">
-    Six Neutron pools drained in the September 2026 incident (dATOM/USDC, NTRN/USDC, dATOM/ATOM, USDC/DYDX, wstETH/WETH and axlUSDC/USDC) were refilled with the returned assets and made withdraw-only. They allow balanced withdrawals only, with no swaps and no deposits. If your LP tokens are staked in Incentives, unstake them first, then withdraw.
+    Pools migrated to the exit-only contract (`astroport-pair-exit-only`) — including Neutron pools being wound down as Neutron is deprecated — are withdraw-only. They allow balanced withdrawals only, with no swaps and no deposits. If your LP tokens are staked in Incentives, unstake them first, then withdraw your share of every asset the pool holds. See [Long-Term Support](/docs/learn/long-term-support#withdraw-only-pools).
 </Admonition>
 
 ### Does the protocol mitigate frontrunning?

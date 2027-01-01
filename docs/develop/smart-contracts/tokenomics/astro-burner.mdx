@@ -6,7 +6,7 @@ sidebar_position: 2
 
 ## Overview
 
-The burner removes a tokenfactory denom from supply. It burns its whole balance of the denom with tokenfactory `MsgBurn`, so the burner must be the denom's admin.
+On Neutron, the burner removes a tokenfactory denom from supply. It burns its whole balance of the denom with tokenfactory `MsgBurn`, so the burner must be the denom's admin.
 
 Anyone can trigger a burn. Funds can reach the burner in two ways:
 
@@ -17,14 +17,13 @@ The burner has no message that mints or that changes the denom's admin.
 
 ## How it's used
 
-On Neutron, the burner is the admin of the ASTRO denom `factory/neutron1ffus553eet978k024lmssw0czsxwr97mggyv85lpcsdkft8v9ufsz3sa07/astro`. Because the admin can only burn, minting new ASTRO is impossible in practice.
+On Neutron, `astroport-astro-burner` 1.0.0 is the admin of the ASTRO denom `factory/neutron1ffus553eet978k024lmssw0czsxwr97mggyv85lpcsdkft8v9ufsz3sa07/astro`. Because the admin can only burn, minting new ASTRO is impossible in practice.
 
 - The Neutron Maker swaps 100% of its fees into ASTRO and deposits it here with `{"burn":{}}`.
-- The Terra Maker sends 25% of Terra fees, bought as ASTRO, to the Terra satellite. The satellite IBC-transfers it to the burner (`transfer_astro`, callable by anyone), and a later `burn` call burns it.
 - The Neutron Maker's seize config sends seized ASTRO here.
-- The Neutron Treasury burn on 2026-10-08 burned 302,664,416.43 ASTRO through this contract.
+- On Terra, ASTRO burns happen directly on Terra through the Terra ASTRO converter's `burn` endpoint (`terra1scpmxxewuyr90v2rq24m48rz25vy5x3khxwzpk25k3fkc9npmucsge7tsw`), rather than being IBC-transferred to Neutron.
 
-ASTRO supply started at 1,000,000,000 and was 696,235,077.66 ASTRO on 2026-11-04. It only goes down. `total_burned` returns everything this contract has burned.
+ASTRO supply only decreases over time; `total_burned` returns everything this contract has burned.
 
 ## Links
 

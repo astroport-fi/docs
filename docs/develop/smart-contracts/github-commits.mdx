@@ -6,7 +6,7 @@ sidebar_position: 2
 
 ## Repositories
 
-- **astroport-core** (https://github.com/astroport-fi/astroport-core): factory, pools, router, Maker, ASTRO burner, yASTRO, Incentives, Vesting, xASTRO staking, xASTRO payout and the periphery contracts.
+- **astroport-core** (https://github.com/astroport-fi/astroport-core): factory, pools, router, Maker, ASTRO burner, yASTRO, Incentives, Pool rewards distributor, Vesting, xASTRO staking, xASTRO payout and the periphery contracts.
 - **astroport-governance** (https://github.com/astroport-fi/astroport-governance): the Assembly, the satellite, builder unlock and the retired governance contracts (vxASTRO, emissions controller, tributes).
 - **astroport-changelog** (https://github.com/astroport-fi/astroport-changelog): deployment history.
 
@@ -16,15 +16,18 @@ Each contract's version on chain is listed on [Contract Addresses](./contract-ad
 
 | Contract | Crate | Source | Live version |
 | :-- | :-- | :-- | :-- |
-| Factory | `astroport-factory` | `contracts/factory` | Terra 1.8.0, Neutron 1.9.0 |
+| Factory | `astroport-factory` | `contracts/factory` | Terra 1.11.0, Neutron 1.9.0 |
 | Router 2.0 | `astroport-router` | `contracts/router` | 2.0.0 |
-| Maker | `astroport-maker` | `contracts/tokenomics/maker` | 2.0.0 |
+| Maker | `astroport-maker` | `contracts/tokenomics/maker` | Terra 2.0.1, Neutron 2.0.0 |
 | ASTRO burner | `astroport-astro-burner` | `contracts/tokenomics/astro_burner` | 1.0.0 (Neutron) |
-| yASTRO | `astroport-yastro` | `contracts/tokenomics/yastro` | 1.0.0 (Terra) |
-| Incentives | `astroport-incentives` | `contracts/tokenomics/incentives` | Terra 1.5.0, Neutron 1.4.0 |
+| Terra ASTRO converter | `astroport-pair-converter-terra` | `contracts/pair_astro_converter_terra` | 1.0.0 (Terra) |
+| yASTRO | `astroport-yastro` | `contracts/tokenomics/yastro` | 1.1.0 (Terra) |
+| Incentives | `astroport-incentives` | `contracts/tokenomics/incentives` | Terra 1.5.1, Neutron 1.4.0 |
+| Pool rewards distributor | `astroport-pool-rewards-distributor` | `contracts/tokenomics/pool_rewards_distributor` | 1.0.0 (Terra) |
 | Vesting | `astroport-vesting` | `contracts/tokenomics/vesting` | 1.4.0 |
 | Exit-only pools | `astroport-pair-exit-only` | `contracts/pair_exit_only` | 1.0.0 (Neutron) |
-| ASTRO converter pools | `astroport-pair-converter` | `contracts/pair_astro_converter` | 1.1.0 |
+| Liquid Staking pools | `astroport-pair-lsd` | `contracts/pair_lsd` | 1.0.0 |
+| ASTRO converter pools (legacy, closed) | `astroport-pair-converter` | `contracts/pair_astro_converter` | 1.1.0 |
 | Native coin registry | `astroport-native-coin-registry` | `contracts/periphery/native_coin_registry` | 1.1.0 |
 | Neutron Treasury | `astroport-whitelist` | `contracts/whitelist` | 2.0.0 |
 | xASTRO staking (retired) | `astroport-staking` | `contracts/tokenomics/staking` | 2.3.3 (Neutron) |

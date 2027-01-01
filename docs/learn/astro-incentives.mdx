@@ -15,6 +15,8 @@ Pools can still be incentivized in two ways:
 - **External incentives.** Anyone can add an incentive schedule to any pool on Terra or Neutron, in up to five reward tokens per pool. See [Deploying Incentives](./workstation/incentives/incentives-intro).
 - **yASTRO rewards for yASTRO pools (Terra).** A pool that holds yASTRO earns yASTRO's weekly USDC.inj rewards like any holder. Anyone can forward those rewards to Incentives, where they are paid to the pool's staked LPs. This needs at least 1% of the pool's LP supply staked in Incentives. See [yASTRO in pools](./yastro#yastro-in-pools).
 
+On Terra, protocol fees also fund LUNA incentives: 20% of Terra's protocol fees buys LUNA, routed to the Contributors DAO. The Pool Rewards Distributor contract can stream that LUNA to pools as an incentive schedule. See [Where fees go](./long-term-support#where-fees-go).
+
 ## Earning incentives
 
 Rewards are only paid to LP tokens staked in the Incentives contract:

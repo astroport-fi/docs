@@ -14,7 +14,7 @@ The Astroport contracts were audited by [Halborn](https://github.com/astroport-f
 
 ## Chain Risk
 
-Astroport runs on Terra and Neutron and depends on the security of those chains. In September 2026, a Neutron governance proposal took control of eight Astroport contracts on Neutron and drained ASTRO from xASTRO staking and six pools. The funds were returned after Neutron halted and restarted, but the incident shows that chain-level governance can affect contracts deployed on that chain. See [Long-Term Support](/docs/learn/long-term-support#september-2026-neutron-incident-and-recovery).
+Astroport runs on Terra and Neutron and depends on the security and governance of those underlying chains. Chain-level decisions, including chain governance, can affect the Astroport contracts deployed there. See [Long-Term Support](/docs/learn/long-term-support).
 
 ## Admin Control
 
@@ -26,4 +26,5 @@ Pool creators and the protocol owners may set suboptimal parameters, for example
 
 - Amplification parameters for specific pools (e.g. pools where one asset accrues interest)
 - PCL pool parameters that don't suit the pair's volatility (see [PCL Parameters](/docs/learn/astro-pools/passive-concentrated-liquidity-pools/pcl-parameters))
+- Rate provider limits in LST pools: an LST pool prices its asset from an external rate provider, so a stale, wrong or capped rate misprices the pool
 - Fee settings and fee routes in the Maker contracts

@@ -93,6 +93,8 @@ console.log("Pair created:", createTx.transactionHash);
 
 `create_pair` fails if the factory already has a pool for this asset pair. On Terra, CW20 tokens are written as `{ token: { contract_addr: "terra1..." } }`.
 
+On Terra, attach Terra's tokenfactory denom creation fee (10 LUNA, `10000000uluna`) as funds to `create_pair`, because every new pool creates a tokenfactory LP denom. New pools on both Terra and Neutron mint native tokenfactory LP tokens (`factory/<pool address>/astroport/share`).
+
 ## Find the Pool Address
 
 ```js
@@ -101,7 +103,7 @@ const pairInfo = await client.queryContractSmart(factory, {
 });
 
 const pool = pairInfo.contract_addr;
-const lpToken = pairInfo.liquidity_token; // factory/<pool>/astroport/share on Neutron
+const lpToken = pairInfo.liquidity_token; // factory/<pool>/astroport/share on Terra and Neutron
 console.log({ pool, lpToken });
 ```
 
