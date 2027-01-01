@@ -23,11 +23,17 @@ Pool types anyone can create on both chains:
 | `{"stable": {}}` | [Stableswap](/docs/develop/smart-contracts/swap-pairs/stableswap-pools) | 0.05% | `init_params` with `amp` |
 | `{"custom": "concentrated"}` | [PCL](/docs/develop/smart-contracts/swap-pairs/passive-concentrated-liquidity-pools) | Dynamic, set in the pool parameters | `init_params` with the PCL parameters |
 
-On Neutron the factory also offers `{"custom": "concentrated_duality_orderbook"}`. Transmuter pools are permissioned. The live list, with fees and flags, is the factory's `config` query (`pair_configs`). The Maker's share of the swap fee goes to the protocol (see [Maker](/docs/develop/smart-contracts/tokenomics/maker)); the rest stays in the pool for liquidity providers.
+On Neutron the factory also offers `{"custom": "concentrated_duality_orderbook"}`. Transmuter pools are permissioned. Liquid Staking pools ([`{"custom": "lsd"}`](/docs/develop/smart-contracts/swap-pairs/liquid-staking-pools)) are permissioned on Terra. The live list, with fees and flags, is the factory's `config` query (`pair_configs`). The Maker's share of the swap fee goes to the protocol (see [Maker](/docs/develop/smart-contracts/tokenomics/maker)); the rest stays in the pool for liquidity providers.
 
 <Admonition type="info" title="NOTE">
 
-Stableswap and PCL pools need the decimals of every native asset in the pool. They read them from the native coin registry (Terra `terra1zuf8fla02926nhpfvk09k2pg6qv9aayflp0qt4a0msppu2h4exqs6af275`, Neutron `neutron1jzzv6r5uckwd64n6qan3suzker0kct5w565f6529zjyumfcx96kqtcswn3`). Check a denom with `{"native_token": {"denom": "..."}}`. If it isn't registered, anyone can register it with `{"register": {"native_coins": [["<denom>", 6]]}}`, sending a small amount of each listed coin with the message; the coins are returned.
+Stableswap, PCL and Liquid Staking pools need the decimals of every native asset in the pool. They read them from the native coin registry (Terra `terra1zuf8fla02926nhpfvk09k2pg6qv9aayflp0qt4a0msppu2h4exqs6af275`, Neutron `neutron1jzzv6r5uckwd64n6qan3suzker0kct5w565f6529zjyumfcx96kqtcswn3`). Check a denom with `{"native_token": {"denom": "..."}}`. If it isn't registered, anyone can register it with `{"register": {"native_coins": [["<denom>", 6]]}}`, sending a small amount of each listed coin with the message; the coins are returned.
+
+</Admonition>
+
+<Admonition type="info" title="Terra denom creation fee">
+
+On Terra, `create_pair` requires Terra's tokenfactory denom creation fee (10 LUNA, `10000000uluna`) attached as funds, because every new pool creates a tokenfactory LP denom. On Neutron no fee is required.
 
 </Admonition>
 
@@ -179,7 +185,7 @@ The response is a `PairInfo`:
 }
 ```
 
-`liquidity_token` is the pool's LP token. Pools created on Neutron today mint a native tokenfactory LP token (`factory/<pool address>/astroport/share`). The pool codes the Terra factory uses mint a CW20 LP token, so `liquidity_token` is a `terra1...` contract address. Older pools on both chains may use CW20 LP tokens. The LP token type decides how you withdraw liquidity and stake in Incentives: see [Providing/Withdrawing Liquidity](providing-withdrawing-liquidity) and [Staking/Unstaking LP Tokens](staking-unstaking-lp-tokens).
+`liquidity_token` is the pool's LP token. New pools created through the Terra factory (`astroport-factory` 1.11.0) and on Neutron mint a native tokenfactory LP token (`factory/<pool address>/astroport/share`). Only older existing pools use CW20 LP tokens, so `liquidity_token` is a `terra1...` or `neutron1...` contract address. The LP token type decides how you withdraw liquidity and stake in Incentives: see [Providing/Withdrawing Liquidity](providing-withdrawing-liquidity) and [Staking/Unstaking LP Tokens](staking-unstaking-lp-tokens).
 
 ## Links
 

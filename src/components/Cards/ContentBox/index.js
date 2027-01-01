@@ -36,7 +36,6 @@ import AstroChadUrl from "@site/static/img/card-icons/astro-chad.png";
 import SmartPepeUrl from "@site/static/img/card-icons/smart-contracts.png";
 
 import ProposalUrl from "@site/static/img/card-icons/proposal-messages.png";
-import MessengerUrl from "@site/static/img/card-icons/aif.png";
 
 import xASTROUrl from "@site/static/img/card-icons/xastro.png";
 
@@ -58,16 +57,16 @@ const boxProps = {
       description: "Discover the different liquidity pool types of Astroport",
       image: AstroPoolsUrl,
     },
+    liquidStakingPools: {
+      title: "Liquid Staking Pools",
+      description:
+        "Discover Astroport's Liquid Staking pools for liquid staking tokens",
+      image: PoolUrl,
+    },
     astroIncentives: {
       title: "Astro Incentives",
       description: "Open the operation manual of Astroports unique Incentives",
       image: AstroGeneratorsUrl,
-    },
-    astroAssembly: {
-      title: "Astral Assembly",
-      description:
-        "Enter the doors of Astroports governing body, the Astral Assembly",
-      image: AstralAssemblyUrl,
     },
     astroTokenomics: {
       title: "Astro Tokenomics",
@@ -149,6 +148,12 @@ const boxProps = {
       description: "Discover Astroport's various specialized pool types.",
       image: PoolUrl,
     },
+    liquidStakingPools: {
+      title: "Liquid Staking Pools",
+      description:
+        "Discover Astroport's Liquid Staking pools for liquid staking tokens.",
+      image: PoolUrl,
+    },
     oracle: {
       title: "Oracle",
       description: "Calculates a 1 day TWAP for an xy=k Astroport pool.",
@@ -168,14 +173,8 @@ const boxProps = {
     tokenomics: {
       title: "Tokenomics",
       description:
-        "Discover Astroport's tokenomics smart contracts: generator, maker, staking, xASTRO token, and more.",
+        "Discover Astroport's tokenomics smart contracts: Maker, ASTRO burner, yASTRO, Incentives, and more.",
       image: AstroShield,
-    },
-    astralAssembly: {
-      title: "Astral Assembly",
-      description:
-        "Allows xASTRO holders as well as Initial Astroport Builders to post and vote on new on-chain proposals that can execute arbitrary logic.",
-      image: AstralAssemblyUrl,
     },
     accessControlsAndPermissions: {
       title: "Access Controls and Permissions",
@@ -326,39 +325,39 @@ const boxProps = {
     },
   },
   tokenomics: {
-    generator: {
-      title: "Generator",
-      description:
-        "Allocates ASTRO for various LP tokens and distributes them pro-rata to LP stakers",
-      image: GeneratorUrl,
-    },
-    generatorProxy: {
-      title: "Generator Proxy",
-      description:
-        "Allows an external staking contract to be connected to the Generator",
-      image: MessengerUrl,
-    },
     maker: {
       title: "Maker",
       description:
-        "Collects part of Astroports pair fees (according to the factorys maker fee)",
+        "Collects part of Astroport's pair fees (according to the factory's maker fee)",
       image: AstroShield,
     },
-    staking: {
-      title: "Staking",
+    astroBurner: {
+      title: "ASTRO Burner",
       description:
-        "Allows ASTRO holders to stake their tokens in exchange for xASTRO",
+        "The ASTRO denom admin that can only burn, permanently removing ASTRO from supply",
       image: TokenUrl,
+    },
+    yastro: {
+      title: "yASTRO",
+      description:
+        "Stake ASTRO on Terra and earn a share of Terra's fees in USDC.inj",
+      image: TokenUrl,
+    },
+    incentives: {
+      title: "Incentives",
+      description:
+        "Stake LP tokens to earn rewards from external incentive schedules",
+      image: GeneratorUrl,
     },
     vesting: {
       title: "Vesting",
       description:
-        "Progressively unlocks ASTRO that can then be distributed to LP stakers",
+        "The token unlock schedules that funded ASTRO emissions, all ended",
       image: VestingUrl,
     },
-    xastroToken: {
-      title: "xASTRO Token",
-      description: "The Astroport xASTRO token implementation",
+    staking: {
+      title: "xASTRO Staking (retired)",
+      description: "The retired xASTRO staking contract and its history",
       image: xASTROUrl,
     },
   },
@@ -487,19 +486,22 @@ export default function ContentBox(props) {
           />
         </a>
 
+        <a
+          className={styles.links}
+          href="../../../docs/learn/astro-pools/liquid-staking-pools"
+        >
+          <Box
+            title={boxProps.learn.liquidStakingPools.title}
+            description={boxProps.learn.liquidStakingPools.description}
+            image={boxProps.learn.liquidStakingPools.image}
+          />
+        </a>
+
         <a className={styles.links} href="../../../docs/learn/astro-incentives">
           <Box
             title={boxProps.learn.astroIncentives.title}
             description={boxProps.learn.astroIncentives.description}
             image={boxProps.learn.astroIncentives.image}
-          />
-        </a>
-
-        <a className={styles.links} href="../../../docs/learn/astral-assembly">
-          <Box
-            title={boxProps.learn.astroAssembly.title}
-            description={boxProps.learn.astroAssembly.description}
-            image={boxProps.learn.astroAssembly.image}
           />
         </a>
 
@@ -657,6 +659,17 @@ export default function ContentBox(props) {
 
         <a
           className={styles.links}
+          href="../../../docs/develop/smart-contracts/swap-pairs/liquid-staking-pools"
+        >
+          <Box
+            title={boxProps.smartContracts.liquidStakingPools.title}
+            description={boxProps.smartContracts.liquidStakingPools.description}
+            image={boxProps.smartContracts.liquidStakingPools.image}
+          />
+        </a>
+
+        <a
+          className={styles.links}
           href="../../../docs/develop/smart-contracts/oracle"
         >
           <Box
@@ -696,17 +709,6 @@ export default function ContentBox(props) {
             title={boxProps.smartContracts.tokenomics.title}
             description={boxProps.smartContracts.tokenomics.description}
             image={boxProps.smartContracts.tokenomics.image}
-          />
-        </a>
-
-        <a
-          className={styles.links}
-          href="../../../docs/develop/smart-contracts/astral-assembly"
-        >
-          <Box
-            title={boxProps.smartContracts.astralAssembly.title}
-            description={boxProps.smartContracts.astralAssembly.description}
-            image={boxProps.smartContracts.astralAssembly.image}
           />
         </a>
 
@@ -1013,28 +1015,6 @@ export default function ContentBox(props) {
       <div className="grid md:grid-cols-2 gap-3">
         <a
           className={styles.links}
-          href="../../../develop/smart-contracts/tokenomics/generator"
-        >
-          <Box
-            title={boxProps.tokenomics.generator.title}
-            description={boxProps.tokenomics.generator.description}
-            image={boxProps.tokenomics.generator.image}
-          />
-        </a>
-
-        <a
-          className={styles.links}
-          href="../../../develop/smart-contracts/tokenomics/generator-proxy"
-        >
-          <Box
-            title={boxProps.tokenomics.generatorProxy.title}
-            description={boxProps.tokenomics.generatorProxy.description}
-            image={boxProps.tokenomics.generatorProxy.image}
-          />
-        </a>
-
-        <a
-          className={styles.links}
           href="../../../develop/smart-contracts/tokenomics/maker"
         >
           <Box
@@ -1046,12 +1026,34 @@ export default function ContentBox(props) {
 
         <a
           className={styles.links}
-          href="../../../develop/smart-contracts/tokenomics/staking"
+          href="../../../develop/smart-contracts/tokenomics/astro-burner"
         >
           <Box
-            title={boxProps.tokenomics.staking.title}
-            description={boxProps.tokenomics.staking.description}
-            image={boxProps.tokenomics.staking.image}
+            title={boxProps.tokenomics.astroBurner.title}
+            description={boxProps.tokenomics.astroBurner.description}
+            image={boxProps.tokenomics.astroBurner.image}
+          />
+        </a>
+
+        <a
+          className={styles.links}
+          href="../../../develop/smart-contracts/tokenomics/yastro"
+        >
+          <Box
+            title={boxProps.tokenomics.yastro.title}
+            description={boxProps.tokenomics.yastro.description}
+            image={boxProps.tokenomics.yastro.image}
+          />
+        </a>
+
+        <a
+          className={styles.links}
+          href="../../../develop/smart-contracts/tokenomics/incentives"
+        >
+          <Box
+            title={boxProps.tokenomics.incentives.title}
+            description={boxProps.tokenomics.incentives.description}
+            image={boxProps.tokenomics.incentives.image}
           />
         </a>
 
@@ -1068,12 +1070,12 @@ export default function ContentBox(props) {
 
         <a
           className={styles.links}
-          href="../../../develop/smart-contracts/tokenomics/xastro-token"
+          href="../../../develop/smart-contracts/tokenomics/staking"
         >
           <Box
-            title={boxProps.tokenomics.xastroToken.title}
-            description={boxProps.tokenomics.xastroToken.description}
-            image={boxProps.tokenomics.xastroToken.image}
+            title={boxProps.tokenomics.staking.title}
+            description={boxProps.tokenomics.staking.description}
+            image={boxProps.tokenomics.staking.image}
           />
         </a>
       </div>

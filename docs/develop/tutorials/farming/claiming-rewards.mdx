@@ -103,7 +103,7 @@ Anyone can fund rewards for a pool's stakers by adding an incentive schedule wit
 - For a native reward, attach the reward amount as funds. For a CW20 reward, first `increase_allowance` for the Incentives contract; Incentives pulls the tokens with `transfer_from`.
 - The reward must pay at least 1 base unit per second over the schedule.
 - A pool can have up to 5 external reward tokens at a time.
-- **Incentivization fee.** Adding a reward token that the pool doesn't have yet costs a fee, also attached as funds. On both chains it is currently 1,500 ASTRO (`1500000000` in base units of the chain's ASTRO denom) and goes to the Maker. Check `incentivization_fee_info` in the Incentives `config` query. Adding to a reward token the pool already has (while its schedule is still running), or rewarding in ASTRO, needs no fee. Once a token's schedules have all ended it is removed from the pool, and the next schedule in that token counts as new again. On Terra, addresses on the fee exemption list (`fee_exemptions` query), such as the yASTRO contract, don't pay it either.
+- **Incentivization fee.** Adding a reward token that the pool doesn't have yet costs a fee, also attached as funds. The fee is 1,500 ASTRO (`1500000000` in base units of the chain's ASTRO denom) and goes to the Maker. Check `incentivization_fee_info` in the Incentives `config` query. Adding to a reward token the pool already has (while its schedule is still running), or rewarding in ASTRO, needs no fee. Once a token's schedules have all ended it is removed from the pool, and the next schedule in that token counts as new again. On Terra the fee is paid in Terra native ASTRO, and both yASTRO and the Pool Rewards Distributor are on the fee exemption list (`fee_exemptions` query), so they don't pay it either.
 
 To check whether a schedule will need the fee:
 
@@ -144,7 +144,7 @@ It turns the pool's accrued rewards into an Incentives schedule on that pool's L
 
 ## Protocol Fees
 
-The Maker's share of swap fees is not paid to liquidity providers. On Neutron it buys ASTRO that is burned; on Terra it is split between buying ASTRO to burn, the Development Fund and yASTRO stakers. Anyone can trigger the Maker's `collect`, but it never pays the caller. See [Maker](/docs/develop/smart-contracts/tokenomics/maker).
+The Maker's share of swap fees is not paid to liquidity providers. On Neutron it buys ASTRO that is burned; on Terra it is split between buying ASTRO to burn on Terra, LUNA buybacks for protocol/LP incentives, yASTRO stakers, and the Development Fund. Anyone can trigger the Maker's `collect`, but it never pays the caller. See [Maker](/docs/develop/smart-contracts/tokenomics/maker).
 
 ## Links
 

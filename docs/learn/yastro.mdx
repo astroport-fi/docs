@@ -8,24 +8,24 @@ import Admonition from '@theme/Admonition'
 
 ## Overview
 
-yASTRO is staked ASTRO on Terra. Stake ASTRO and you get the same amount of yASTRO, 1:1. Each week a quarter of the fees Astroport earns on Terra goes to yASTRO holders, paid in USDC.inj.
+yASTRO is staked ASTRO on Terra. Stake Terra native ASTRO and you get the same amount of yASTRO, 1:1. Each week 20% of the fees Astroport earns on Terra goes to yASTRO holders, paid in USDC.inj.
 
 - **Chain:** Terra (phoenix-1) only.
 - **App:** [app.astroport.fi/yastro](https://app.astroport.fi/yastro)
 - **Contract:** [terra1fe8uj96z7f4jfsnkrdxhchxdhdtx8alr9zjqze76hm2ga6tpxjjq5rdjw7](https://terrasco.pe/mainnet/address/terra1fe8uj96z7f4jfsnkrdxhchxdhdtx8alr9zjqze76hm2ga6tpxjjq5rdjw7). The contract is both the staking contract and the yASTRO token (a CW20).
-- **Stake:** ASTRO on Terra (`ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995`, the IBC ASTRO from Neutron).
+- **Stake:** Terra native ASTRO (`factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro`). The bridged Neutron ASTRO on Terra (`ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995`) converts 1:1, one way, into Terra native ASTRO through the Terra ASTRO converter until 2027-07-15 00:00 UTC. The legacy ASTRO CW20 on Terra can't be staked.
 - **Rewards:** USDC.inj (`ibc/E8481AD838C31D4FC12A504B10F9B4E2F830F8818D2735C2FFC707579B5FA60B`).
 - **Unbonding:** 7 days.
 
 yASTRO has no governance role. Astroport governance is retired (see [Long-Term Support](./long-term-support)).
 
 <Admonition type="info" title="yASTRO is not xASTRO">
-xASTRO (the old staking token on Neutron and Terra) is retired and has no value. Pre-incident xASTRO holders were paid in ASTRO at 1.3402 ASTRO per xASTRO. yASTRO is a new, separate token on Terra.
+xASTRO (the old staking token on Neutron and Terra) is retired and has no value. yASTRO is Astroport's staking token on Terra.
 </Admonition>
 
 ## Where the rewards come from
 
-Pools send part of their trading fees to the Terra Maker. The Maker converts these fees into USDC.inj and deposits 25% of them into yASTRO. The rest buys ASTRO to be burned (25%) and funds the Terra Development Fund (50%). See [Where fees go](./long-term-support#where-fees-go).
+Pools send part of their trading fees to the Terra Maker. The Maker converts these fees into USDC.inj and deposits 20% of them into yASTRO. The rest splits three ways: 20% buys Terra native ASTRO and burns it on Terra, 20% buys LUNA for protocol and LP incentives, and 40% funds the Terra Development Fund. See [Where fees go](./long-term-support#where-fees-go).
 
 Rewards stream, they aren't paid as a lump sum:
 
@@ -35,7 +35,7 @@ Rewards stream, they aren't paid as a lump sum:
 
 ## Stake ASTRO
 
-1. Get ASTRO on Terra. ASTRO on Terra is the IBC ASTRO denom above. The legacy ASTRO CW20 on Terra can't be staked, and converting it to IBC ASTRO no longer works.
+1. Get Terra native ASTRO on Terra (`factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro`). Bridged Neutron ASTRO converts 1:1 into it through the Terra ASTRO converter until 2027-07-15 00:00 UTC. The legacy ASTRO CW20 on Terra can't be staked.
 2. Go to [app.astroport.fi/yastro](https://app.astroport.fi/yastro) and connect a Terra wallet.
 3. Enter the amount of ASTRO to stake and confirm the transaction in your wallet.
 

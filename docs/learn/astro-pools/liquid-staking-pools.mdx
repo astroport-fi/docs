@@ -1,0 +1,45 @@
+---
+sidebar_position: 4
+---
+
+# Liquid Staking Pools
+
+Liquid staking tokens (LSTs) represent staked assets, such as LUNA or ROAR, plus the staking rewards accrued so far. Unlike rebasing staking derivatives, an LST's balance in your wallet does not grow over time: the token keeps the same balance, and its **exchange rate** against the underlying asset grows continuously as staking rewards accrue. Examples on Terra include ampLUNA, arbLUNA and ampROAR.
+
+## Why Stableswap Pools Don't Work for LSTs
+
+A standard [Stableswap pool](./stableswap-pools) assumes its two assets trade at a 1:1 target price and only works if that target stays fixed. An LST breaks that assumption: its redemption rate against the underlying asset moves up every block, so a Stableswap pool would slowly drift away from the correct ratio. Traders could buy the underpriced LST from the pool and sell it back at the correct rate, draining value from LPs.
+
+A [Constant Product pool](./constant-product-pools) can absorb a changing price, but it spreads liquidity across the whole price curve, which is unnecessarily expensive for two assets whose ratio only appreciates slowly. It also gives traders worse execution and LPs less fee income around the true exchange rate.
+
+## How Liquid Staking Pools Work
+
+A Liquid Staking pool (also called an LSD pool) applies the Stableswap invariant curve — with the same amplification parameter `A` — to the pool balances after scaling each asset by its on-chain **redemption rate**. The rate is read from the liquid staking protocol's contract through a configured rate provider: for example, the protocol's hub query returns the current exchange rate of ampLUNA in LUNA.
+
+Scaling means that as the LST appreciates, the pool automatically treats its balance as worth more of the underlying asset. The curve stays centered on the true exchange rate, so swaps between the LST and the underlying stay cheap and LPs keep earning fees without losing value to the rate drift. Amounts are unscaled back to token units when paid out.
+
+LSD pools support both:
+
+- **LST / underlying** pairs, such as LUNA / ampLUNA or ROAR / ampROAR, where one asset has a rate provider and the other is treated as the underlying (rate 1);
+- **LST / LST** pairs, such as ampLUNA / arbLUNA, where each asset is scaled by its own rate provider so the pool prices them against each other through their common underlying asset.
+
+## Rate Movement Protection
+
+Because the pool's balances are scaled by rates queried from external contracts, a broken or manipulated rate provider could move the pool price suddenly. Each rate provider is therefore configured with:
+
+- `max_daily_increase`: the most its rate may rise in a 24-hour window;
+- `max_daily_decrease`: the most its rate may fall in a 24-hour window.
+
+Both limits are capped at **10% per 24 hours**, and the pool checks at creation that the initial rate is within 1% of the expected rate.
+
+The limits are enforced with rolling allowances that refill over 24 hours. If a provider reports a rate that moved further than the current allowance, swaps and deposits pause automatically with a `RateOutOfBounds` error rather than trading at an unexpected price. The rate is not discarded: anyone can call `sync_rates` to step the stored rate gradually toward the reported rate, up to the allowed allowance. Repeated calls as the allowance refills move the pool to the new rate safely. Withdrawals are not blocked by rate checks.
+
+## Fees, Deposits and Withdrawals
+
+Each LSD pool has its own swap fee configured at creation. On Terra the default swap fee is **0.05% (5 bps)**, configurable up to **1.00% (100 bps)**. On Terra, the swap fee is split 2/3 to LPs and 1/3 to the Maker; see [Fees](../astro-tokenomics/fees) for how fees are split across pool types.
+
+- **Deposits** can be balanced or single-sided. An imbalanced deposit pays an imbalance fee of `fee_bps / 20000` on the deviation from the pool's ideal balance ratio, so adding liquidity in the current ratio pays no imbalance fee.
+- **Withdrawals** are balanced only: LPs receive their proportional share of every asset in the pool. Imbalanced withdrawals are not supported.
+- **Swaps** pay the pool's swap fee, and rate checks run on every swap and deposit.
+
+To build an integration or inspect the exact messages, see the [Liquid Staking Pools contract reference](/docs/develop/smart-contracts/swap-pairs/liquid-staking-pools).

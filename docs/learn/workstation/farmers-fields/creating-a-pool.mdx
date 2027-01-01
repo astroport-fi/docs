@@ -14,6 +14,10 @@ import CreatingAPool6Url from '@site/static/img/web-app-tutorials/farmers-fields
 
 # Creating a Pool
 
+<Admonition type="info" title="Creating a pool on Terra">
+Creating a pool on Terra requires Terra's tokenfactory denom creation fee (10 LUNA), because each new pool mints its LP token as a native tokenfactory denom.
+</Admonition>
+
 ### Step 1: Go to the Astroport Web App pools tab: https://app.astroport.fi/pools
 
 <img src={CreatingAPool1Url} style={{ paddingBottom: 10 }} />
@@ -24,10 +28,13 @@ Select "Create Pool" to move forward.
 
 <img src={CreatingAPool2Url} style={{ paddingBottom: 10 }} />
 
-Currently, the Astroport Web App supports creating two types of pools: 
+The Astroport Web App supports creating three types of pools:
 
 - Constant product pools
 - Stableswap pools
+- Passive concentrated liquidity (PCL) pools
+
+Liquid staking pools are permissioned and can't be created from the app.
 
 ### Step 3: Select Tokens
 

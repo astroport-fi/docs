@@ -12,21 +12,24 @@ The factory creates new Astroport pools (and their LP tokens) and keeps the regi
 
 The factory owner is the protocol owner on each chain: the satellite ("Astroport Assembly") on Terra and the Assembly on Neutron, both run by the Astroport Contributors DAO (see [Access Controls and Permissions](./access-controls-and-permissions.mdx)). Only the owner can change the configuration or deregister pools.
 
-Pool types and fees configured on mainnet (2026-11-04):
+Pool types and fees configured on mainnet:
 
-| Pair type | Terra (factory 1.8.0) | Neutron (factory 1.9.0) |
+| Pair type | Terra (factory 1.11.0) | Neutron (factory 1.9.0) |
 | ----------- | ----------- | ----------- |
-| `{"xyk": {}}` | 30 bps, 1/3 to Maker (`maker_fee_bps` 3333) | 30 bps, 1/3 to Maker |
-| `{"stable": {}}` | 5 bps, 1/2 to Maker (5000) | 5 bps, 1/2 to Maker |
-| `{"custom": "concentrated"}` (PCL) | Fee set per pool by its parameters, 1/2 to Maker | Same |
-| Concentrated with Duality orderbook | n/a | Fee set per pool, 1/2 to Maker |
-| Transmuter | Permissioned, no fees | Permissioned |
-| xASTRO pair (xASTRO is retired) | n/a | Permissioned, can't be incentivized |
-| XYK with sale tax | n/a | Disabled |
+| `{"xyk": {}}` | 30 bps, 1/3 to Maker (`maker_fee_bps` 3333), `astroport-pair` 2.2.0 | 30 bps, 1/3 to Maker |
+| `{"stable": {}}` | 5 bps, 1/3 to Maker (`3333`), `astroport-pair-stable` 4.2.0 | 5 bps, 1/2 to Maker (5000) |
+| `{"custom": "concentrated"}` (PCL) | Fee set per pool by its parameters, 1/3 to Maker (`3333`), `astroport-pair-concentrated` 4.5.0 | Fee set per pool, 1/2 to Maker |
+| `{"custom": "lsd"}` (Liquid Staking) | 5 bps default (per-pool `fee_bps`), 1/3 to Maker (`3333`), permissioned, `astroport-pair-lsd` 1.0.0 | n/a |
+| `{"custom": "concentrated_duality_orderbook"}` | n/a | Fee set per pool, 1/2 to Maker |
+| `{"custom": "transmuter"}` | Permissioned, no fees | Permissioned |
+| `{"custom": "pair_xastro"}` (xASTRO is retired) | n/a | Permissioned, retired |
+| `{"custom": "astroport-pair-xyk-sale-tax"}` | n/a | Disabled |
+
+On Terra, every pool type sends one third of its swap fee to the Maker. `whitelist` in `PairConfig` and the `register` message exist on Terra (`astroport-factory` 1.11.0) and not on Neutron (`1.9.0`).
 
 ## Links
 
-- **Terra Address:** [terra14x9fr055x5hvr48hzy2t4q7kvjvfttsvxusa4xsdcy702mnzsvuqprer8r](https://terrasco.pe/mainnet/address/terra14x9fr055x5hvr48hzy2t4q7kvjvfttsvxusa4xsdcy702mnzsvuqprer8r) (`astroport-factory` 1.8.0)
+- **Terra Address:** [terra14x9fr055x5hvr48hzy2t4q7kvjvfttsvxusa4xsdcy702mnzsvuqprer8r](https://terrasco.pe/mainnet/address/terra14x9fr055x5hvr48hzy2t4q7kvjvfttsvxusa4xsdcy702mnzsvuqprer8r) (`astroport-factory` 1.11.0)
 - **Neutron Address:** [neutron1hptk0k5kng7hjy35vmh009qd5m6l33609nypgf2yc6nqnewduqasxplt4e](https://neutron.celat.one/neutron-1/contracts/neutron1hptk0k5kng7hjy35vmh009qd5m6l33609nypgf2yc6nqnewduqasxplt4e) (`astroport-factory` 1.9.0)
 - **Contract Repo:** https://github.com/astroport-fi/astroport-core/tree/main/contracts/factory
 - **contract.rs:** https://github.com/astroport-fi/astroport-core/blob/main/contracts/factory/src/contract.rs
@@ -34,7 +37,7 @@ Pool types and fees configured on mainnet (2026-11-04):
 - **Tests:** https://github.com/astroport-fi/astroport-core/tree/main/contracts/factory/tests
 
 <Admonition type="info" title="NOTE">
-This page documents the messages of `astroport-factory` 1.10.0 in astroport-core main. The deployed factories are 1.8.0 (Terra) and 1.9.0 (Neutron). The 1.10.0 migration from 1.8/1.9 adds the `whitelist` field of [`PairConfig`](#pairconfig); the deployed factories don't have it. The `generator_address` field keeps its old name but holds the [Incentives](./tokenomics/incentives.mdx) contract address.
+This page documents the messages of `astroport-factory` 1.11.0 in astroport-core main, deployed on Terra. The Neutron factory is 1.9.0: it has no `whitelist` field in [`PairConfig`](#pairconfig) and no [`register`](#register) message. The `generator_address` field keeps its old name but holds the [Incentives](./tokenomics/incentives.mdx) contract address. On Terra, new pools mint native tokenfactory LP tokens (`factory/<pool>/astroport/share`), so `create_pair` requires attaching the 10 LUNA tokenfactory denom creation fee.
 </Admonition>
 
 ## InstantiateMsg
@@ -151,8 +154,8 @@ pub struct PairConfig {
 | [`maker_fee_bps`](focus://json#7) | `u16` | Share of the swap fee sent to the Maker, in basis points of the fee (10,000 = 100%) |
 | [`is_disabled`](focus://json#8) | `bool` | If true, no new pools of this type can be created. Existing pools keep working |
 | [`is_generator_disabled`](focus://json#9) | `bool` | If true, pools of this type can't be incentivized in the Incentives contract |
-| [`permissioned`](focus://json#10) | `bool` | If true, only the owner (or, from 1.10.0, an address in `whitelist`) can create pools of this type |
-| [`whitelist`](focus://json#11) | `Option<Vec<String>>` | 1.10.0 only. Addresses allowed to create pools of a permissioned type |
+| [`permissioned`](focus://json#10) | `bool` | If true, only the owner (or, on Terra 1.11.0, an address in `whitelist`) can create pools of this type |
+| [`whitelist`](focus://json#11) | `Option<Vec<String>>` | Terra 1.11.0 only (not on Neutron 1.9.0). Addresses allowed to create pools of a permissioned type. The factory rejects duplicates and invalid addresses |
 
 </CH.Section>
 
@@ -329,7 +332,7 @@ UpdatePairConfig {
 
 ### `create_pair`
 
-Creates a pool and registers it. Anyone can call it unless the pool type is permissioned. It fails if a pool for these assets already exists or if the type is disabled. The pool is instantiated with the factory owner as its admin. Pools mint a tokenfactory LP denom, so attach the chain's tokenfactory denom creation fee, if any, as funds; the factory passes them to the pool.
+Creates a pool and registers it. Anyone can call it unless the pool type is permissioned. It fails if a pool for these assets already exists or if the type is disabled. The pool is instantiated with the factory owner as its admin. New pools mint native tokenfactory LP tokens (`factory/<pool>/astroport/share`), so attach the chain's tokenfactory denom creation fee as funds; the factory passes them to the pool. On Terra that fee is 10 LUNA.
 
 Custom pool types may need extra parameters, packed in `init_params` (see each pool page).
 
@@ -414,6 +417,37 @@ Deregister {
 | **Params** | **Type** | **Description** |
 | ----------- | ----------- | ----------- |
 | [`asset_infos`](focus://json#3:14) | [`Vec<AssetInfo>`](./common-types.mdx#assetinfo) | The assets of the pool to deregister |
+
+</CH.Section>
+
+### `register`
+
+Adds a pool that was instantiated outside the factory to the registry. Only the owner can call it. Terra `astroport-factory` 1.11.0 only; it is not on Neutron 1.9.0.
+
+The factory queries the pair contract's `pair {}` and `config {}` queries and requires that the reported `contract_addr` is the given address, that the pair's `factory_addr` is this factory, and that the pair's type is configured. It fails if a pool is already registered for the same assets.
+
+<CH.Section>
+<CH.Code>
+
+```json json
+{
+  "register": {
+    "pair": "terra1...pool"
+  }
+}
+```
+
+```rust factory.rs
+Register {
+    pair: String,
+},
+```
+
+</CH.Code>
+
+| **Params** | **Type** | **Description** |
+| ----------- | ----------- | ----------- |
+| [`pair`](focus://json#3) | `String` | The address of the pool contract to register |
 
 </CH.Section>
 
@@ -532,10 +566,11 @@ Example from the Terra factory (pair configs shortened).
         "stable": {}
       },
       "total_fee_bps": 5,
-      "maker_fee_bps": 5000,
+      "maker_fee_bps": 3333,
       "is_disabled": false,
       "is_generator_disabled": false,
-      "permissioned": false
+      "permissioned": false,
+      "whitelist": null
     },
     {
       "code_id": 123,
@@ -546,7 +581,8 @@ Example from the Terra factory (pair configs shortened).
       "maker_fee_bps": 3333,
       "is_disabled": false,
       "is_generator_disabled": false,
-      "permissioned": false
+      "permissioned": false,
+      "whitelist": null
     }
   ],
   "token_code_id": 69,

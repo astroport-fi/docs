@@ -9,14 +9,15 @@ Astroport supports various pool types:
 - [Passive Concentrated Liquidity Pools](./passive-concentrated-liquidity-pools.mdx) (`astroport-pair-concentrated`)
 - [Stableswap Invariant Pools](./stableswap-pools.mdx) (`astroport-pair-stable`)
 - [Constant Product Pools](./constant-product-pools.mdx) (`astroport-pair`)
+- [Liquid Staking Pools](./liquid-staking-pools.mdx) (`astroport-pair-lsd`)
 
 Depending on your use-cases and needs as well as the types of assets you want to integrate, one of these pools will be better than the other. To learn more about Astroport pools, visit [here](/docs/learn/astro-pools/astro-pools-intro).
 
-astroport-core also contains more specialised pool contracts that share the same pool interface: a transmuter (`pair_transmuter`, constant sum for 1:1 assets with no fee or slippage), a concentrated pool with an orderbook integration (`pair_concentrated_duality`, Neutron), pools with sale taxes (`pair_xyk_sale_tax`, `pair_concentrated_sale_tax`) and the one-way ASTRO converter pools (`pair_astro_converter`). Pools are created through the [factory](../factory.mdx), which keeps the list of pool types it can create and their fees.
+astroport-core also contains more specialised pool contracts that share the same pool interface: a transmuter (`pair_transmuter`, constant sum for 1:1 assets with no fee or slippage), a concentrated pool with an orderbook integration (`pair_concentrated_duality`, Neutron), pools with sale taxes (`pair_xyk_sale_tax`, `pair_concentrated_sale_tax`) and the one-way ASTRO converter pools (`pair_astro_converter` and Terra's native ASTRO converter `pair_astro_converter_terra`). Pools are created through the [factory](../factory.mdx), which keeps the list of pool types it can create and their fees.
 
 ## Exit-Only Pools
 
-Six Neutron pools that were drained in the 2026-09-22 incident now run [`astroport-pair-exit-only`](./exit-only-pools.mdx) 1.0.0. They were refilled with the returned assets and only allow balanced withdrawals: no swaps and no deposits. LPs withdraw with `withdraw_liquidity` as usual. Routers and aggregators should not route through them; their simulation queries return an error.
+[`astroport-pair-exit-only`](./exit-only-pools.mdx) is a pool contract used when a pool must only allow balanced withdrawals, refusing deposits and swaps. LPs withdraw with `withdraw_liquidity` as usual. Routers and aggregators should not route through these pools; their simulation queries return an error.
 
 ## Liquidity Providers
 
@@ -26,7 +27,7 @@ A user can provide liquidity to a pool by calling `provide_liquidity`. Users can
     Native assets are attached to `provide_liquidity` as funds. For CW20 assets, a user must first allow the pool contract to take the tokens from their wallet.
 </Admonition>
 
-Whenever liquidity is deposited into a pool, special tokens known as "liquidity tokens" are minted to the provider's address, in proportion to how much liquidity they contributed to the pool. Pools created by current factories use a tokenfactory LP denom (`factory/<pool address>/astroport/share`); older pools use a CW20 LP token. These tokens are a representation of a liquidity provider's contribution to a pool. Whenever a trade occurs, the LP part of the fee stays in the pool and accrues pro rata to all LPs at the moment of the trade. To receive the underlying liquidity back plus accrued LP fees, LPs must burn their liquidity tokens with `withdraw_liquidity`. Withdrawals are balanced: an LP receives its share of every pool asset.
+Whenever liquidity is deposited into a pool, special tokens known as "liquidity tokens" are minted to the provider's address, in proportion to how much liquidity they contributed to the pool. New pools on both Terra and Neutron mint a tokenfactory LP denom (`factory/<pool address>/astroport/share`); older pools use a CW20 LP token. These tokens are a representation of a liquidity provider's contribution to a pool. Whenever a trade occurs, the LP part of the fee stays in the pool and accrues pro rata to all LPs at the moment of the trade. To receive the underlying liquidity back plus accrued LP fees, LPs must burn their liquidity tokens with `withdraw_liquidity`. Withdrawals are balanced: an LP receives its share of every pool asset.
 
 LP tokens can be staked in the [Incentives](../tokenomics/incentives.mdx) contract to earn external incentives, either afterwards or at deposit time with `auto_stake`. Astroport no longer pays ASTRO emissions to pools.
 

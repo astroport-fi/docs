@@ -8,11 +8,11 @@ import Admonition from '@theme/Admonition'
 
 ## Overview
 
-yASTRO (`astroport-yastro` 1.0.0, Terra only) is a transferable CW20 that is also its own staking contract. Stake ASTRO and receive the same amount of yASTRO, 1:1. Each week the Terra [Maker](./maker) deposits a quarter of Terra's fees, in USDC.inj, and they stream to yASTRO holders over the following week.
+yASTRO (`astroport-yastro` 1.1.0, Terra only) is a transferable CW20 that is also its own staking contract. Stake ASTRO and receive the same amount of yASTRO, 1:1. Each week the Terra [Maker](./maker) deposits 20% of Terra's fees, in USDC.inj, and they stream to yASTRO holders over the following week.
 
 Every balance change (stake, unstake, `transfer`, `send`, `transfer_from`, `send_from`) first settles the rewards of both sides at their old balances, so rewards follow whoever holds the yASTRO, second by second, wherever the token moves: wallets, DAOs, pools.
 
-- **Stake:** attach ASTRO (Terra IBC ASTRO, `ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995`) to `stake` and receive the same amount of yASTRO. The legacy ASTRO CW20 can't be staked.
+- **Stake:** attach Terra native ASTRO (`factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro`) to `stake` and receive the same amount of yASTRO. Bridged Neutron ASTRO (`ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995`) converts 1:1 to Terra native ASTRO through the Terra ASTRO converter until 2027-07-15 00:00 UTC. The legacy CW20 ASTRO can't be converted or staked.
 - **Unstake:** `unstake` burns yASTRO and starts an unbonding of 7 days. Unbonding ASTRO earns nothing. `withdraw` then sends every matured unbonding. An address can have up to 30 open unbondings.
 - **Claim:** rewards are never pushed. `claim` sends the caller's accrued rewards, and `pending_rewards` shows them. In the app, this is the Rewards Center at [app.astroport.fi/yastro](https://app.astroport.fi/yastro).
 
@@ -20,7 +20,7 @@ yASTRO has no CW20 receive hook: ASTRO is a native denom on Terra, so it's stake
 
 ## Links
 
-- **Terra Address:** [terra1fe8uj96z7f4jfsnkrdxhchxdhdtx8alr9zjqze76hm2ga6tpxjjq5rdjw7](https://terrasco.pe/mainnet/address/terra1fe8uj96z7f4jfsnkrdxhchxdhdtx8alr9zjqze76hm2ga6tpxjjq5rdjw7) (`astroport-yastro` 1.0.0)
+- **Terra Address:** [terra1fe8uj96z7f4jfsnkrdxhchxdhdtx8alr9zjqze76hm2ga6tpxjjq5rdjw7](https://terrasco.pe/mainnet/address/terra1fe8uj96z7f4jfsnkrdxhchxdhdtx8alr9zjqze76hm2ga6tpxjjq5rdjw7) (`astroport-yastro` 1.1.0)
 - **App:** https://app.astroport.fi/yastro
 - **Contract Repo:** https://github.com/astroport-fi/astroport-core/tree/main/contracts/tokenomics/yastro
 - **contract.rs:** https://github.com/astroport-fi/astroport-core/blob/main/contracts/tokenomics/yastro/src/contract.rs
@@ -84,7 +84,7 @@ The values below are the Terra deployment's configuration.
         ```json json
         {
             "owner": "terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq",
-            "astro_denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995",
+            "astro_denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro",
             "unbonding_period": 604800,
             "reward_denoms": [
                 "ibc/E8481AD838C31D4FC12A504B10F9B4E2F830F8818D2735C2FFC707579B5FA60B"
@@ -350,7 +350,7 @@ The usual two-step ownership transfer: the owner proposes a new owner with an ex
         ```json json
         {
             "owner": "terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq",
-            "astro_denom": "ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995",
+            "astro_denom": "factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro",
             "unbonding_period": 604800,
             "incentives": "terra1eywh4av8sln6r45pxq45ltj798htfy0cfcf7fy3pxc2gcv6uc07se4ch9x",
             "min_lp_staked": "0.01"
@@ -473,7 +473,7 @@ One entry per reward denom ever deposited.
 | [`total_deposited`](focus://json#8)   | `Uint128`        | Everything ever deposited         |
 | [`accepted`](focus://json#9)   | `bool`        | Whether `deposit_rewards` still accepts it         |
 
-Query with `{"reward_state":{}}`. The example is the state on 2026-11-04, after the first deposit: it is queued and starts streaming at the next epoch.
+Query with `{"reward_state":{}}`. In the example, a first deposit is queued (`rate` is `"0"`): it starts streaming at the next epoch, when `queued` moves into `rate` and pays out until `epoch_end`.
 
 </CH.Section>
 

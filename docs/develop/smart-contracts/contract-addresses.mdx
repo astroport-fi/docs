@@ -6,7 +6,7 @@ import Admonition from "@theme/Admonition";
 
 # Contract Addresses
 
-Astroport runs on Terra (`phoenix-1`) and Neutron (`neutron-1`). Both deployments are in long-term support: the contracts stay live, and changes are limited to security fixes and maintenance. Versions are the `cw2` contract versions reported on chain (checked on 2026-11-04).
+Astroport runs on Terra (`phoenix-1`) and Neutron (`neutron-1`). Both deployments are in long-term support: the contracts stay live, and changes are limited to security fixes and maintenance. Versions are the `cw2` contract versions reported on chain.
 
 <Admonition type="info" title="NOTE">
   Testnet deployments are no longer maintained. Astroport no longer supports Sei, Injective, Osmosis or Terra Classic.
@@ -18,7 +18,7 @@ Astroport runs on Terra (`phoenix-1`) and Neutron (`neutron-1`). Both deployment
 
 | Contract | Version | Address |
 | :-- | :-- | :-- |
-| Factory | `astroport-factory` 1.8.0 | [terra14x9fr055x5hvr48hzy2t4q7kvjvfttsvxusa4xsdcy702mnzsvuqprer8r](https://terrasco.pe/mainnet/address/terra14x9fr055x5hvr48hzy2t4q7kvjvfttsvxusa4xsdcy702mnzsvuqprer8r) |
+| Factory | `astroport-factory` 1.11.0 | [terra14x9fr055x5hvr48hzy2t4q7kvjvfttsvxusa4xsdcy702mnzsvuqprer8r](https://terrasco.pe/mainnet/address/terra14x9fr055x5hvr48hzy2t4q7kvjvfttsvxusa4xsdcy702mnzsvuqprer8r) |
 | Router 2.0 (recommended) | `astroport-router` 2.0.0 | [terra1txm8xcy8mete9e5zh5ktqr4jm4cq4ja8djttg3zkqll64x4ksq7qknaesf](https://terrasco.pe/mainnet/address/terra1txm8xcy8mete9e5zh5ktqr4jm4cq4ja8djttg3zkqll64x4ksq7qknaesf) |
 | Router 1.3 | `astroport-router` 1.3.1 | [terra18plp90j0zd596zt3zdsf0w9vvk5ukwlwzwkksxv9mdu8rscat9sqndk5qz](https://terrasco.pe/mainnet/address/terra18plp90j0zd596zt3zdsf0w9vvk5ukwlwzwkksxv9mdu8rscat9sqndk5qz) |
 | Native coin registry | `astroport-native-coin-registry` 1.1.0 | [terra1zuf8fla02926nhpfvk09k2pg6qv9aayflp0qt4a0msppu2h4exqs6af275](https://terrasco.pe/mainnet/address/terra1zuf8fla02926nhpfvk09k2pg6qv9aayflp0qt4a0msppu2h4exqs6af275) |
@@ -38,7 +38,7 @@ Astroport runs on Terra (`phoenix-1`) and Neutron (`neutron-1`). Both deployment
 
 Pools are not listed here. Every pool created through the factory can be looked up with the factory's [`pair`](./factory#pair) and [`pairs`](./factory#pairs) queries, and each pool reports its own address, assets, LP token and type with its `pair {}` query.
 
-Six Neutron pools that were drained in the September 2026 incident now run `astroport-pair-exit-only` 1.0.0: they only allow balanced withdrawals. The migration keeps their stored cw2 version, so they still report the pool contract they ran before. See [Exit-only pools](./swap-pairs/exit-only-pools).
+A few Neutron pools run `astroport-pair-exit-only` 1.0.0: they only allow balanced withdrawals. The migration keeps their stored cw2 version, so they still report the pool contract they ran before. See [Exit-only pools](./swap-pairs/exit-only-pools).
 
 ## Tokenomics
 
@@ -46,13 +46,20 @@ Six Neutron pools that were drained in the September 2026 incident now run `astr
 
 | Contract | Version | Address |
 | :-- | :-- | :-- |
-| ASTRO (IBC from Neutron) | | `ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995` |
-| Maker | `astroport-maker` 2.0.0 | [terra1ygcvxp9s054q8u2q4hvl52ke393zvgj0sllahlycm4mj8dm96zjsa45rzk](https://terrasco.pe/mainnet/address/terra1ygcvxp9s054q8u2q4hvl52ke393zvgj0sllahlycm4mj8dm96zjsa45rzk) |
-| yASTRO | `astroport-yastro` 1.0.0 | [terra1fe8uj96z7f4jfsnkrdxhchxdhdtx8alr9zjqze76hm2ga6tpxjjq5rdjw7](https://terrasco.pe/mainnet/address/terra1fe8uj96z7f4jfsnkrdxhchxdhdtx8alr9zjqze76hm2ga6tpxjjq5rdjw7) |
-| Incentives | `astroport-incentives` 1.5.0 | [terra1eywh4av8sln6r45pxq45ltj798htfy0cfcf7fy3pxc2gcv6uc07se4ch9x](https://terrasco.pe/mainnet/address/terra1eywh4av8sln6r45pxq45ltj798htfy0cfcf7fy3pxc2gcv6uc07se4ch9x) |
+| ASTRO (Terra tokenfactory) | | `factory/terra1k9j8rcyk87v5jvfla2m9wp200azegjz0eshl7n2pwv852a7ssceqsnn7pq/astro` |
+| ASTRO converter (Terra native ASTRO admin) | `astroport-pair-converter-terra` 1.0.0 | [terra1scpmxxewuyr90v2rq24m48rz25vy5x3khxwzpk25k3fkc9npmucsge7tsw](https://terrasco.pe/mainnet/address/terra1scpmxxewuyr90v2rq24m48rz25vy5x3khxwzpk25k3fkc9npmucsge7tsw) |
+| Bridged Neutron ASTRO (`ASTRO.ntrn`) | | `ibc/8D8A7F7253615E5F76CB6252A1E1BD921D5EDB7BBAAF8913FB1C77FF125D9995` |
+| Maker | `astroport-maker` 2.0.1 | [terra1ygcvxp9s054q8u2q4hvl52ke393zvgj0sllahlycm4mj8dm96zjsa45rzk](https://terrasco.pe/mainnet/address/terra1ygcvxp9s054q8u2q4hvl52ke393zvgj0sllahlycm4mj8dm96zjsa45rzk) |
+| yASTRO | `astroport-yastro` 1.1.0 | [terra1fe8uj96z7f4jfsnkrdxhchxdhdtx8alr9zjqze76hm2ga6tpxjjq5rdjw7](https://terrasco.pe/mainnet/address/terra1fe8uj96z7f4jfsnkrdxhchxdhdtx8alr9zjqze76hm2ga6tpxjjq5rdjw7) |
+| Incentives | `astroport-incentives` 1.5.1 | [terra1eywh4av8sln6r45pxq45ltj798htfy0cfcf7fy3pxc2gcv6uc07se4ch9x](https://terrasco.pe/mainnet/address/terra1eywh4av8sln6r45pxq45ltj798htfy0cfcf7fy3pxc2gcv6uc07se4ch9x) |
+| Pool rewards distributor | `astroport-pool-rewards-distributor` 1.0.0 | [terra1q6lsf3wvzkudfkfqcmyde4ffhle7mla6tclfg60wwnw83tsvjcjsrqv90s](https://terrasco.pe/mainnet/address/terra1q6lsf3wvzkudfkfqcmyde4ffhle7mla6tclfg60wwnw83tsvjcjsrqv90s) |
 | Vesting | `astroport-vesting` 1.4.0 | [terra1qyuarnzcc6uuft9n9mltraprreke4v8gvxd8u3nslngxhflhru9qw34nc3](https://terrasco.pe/mainnet/address/terra1qyuarnzcc6uuft9n9mltraprreke4v8gvxd8u3nslngxhflhru9qw34nc3) |
 | ASTRO CW20 (legacy) | `astroport-token` 1.0.0 | [terra1nsuqsk6kh58ulczatwev87ttq2z6r3pusulg9r24mfj2fvtzd4uq3exn26](https://terrasco.pe/mainnet/address/terra1nsuqsk6kh58ulczatwev87ttq2z6r3pusulg9r24mfj2fvtzd4uq3exn26) |
-| ASTRO CW20 to IBC ASTRO converter pool (conversion no longer works) | `astroport-pair-converter` 1.1.0 | [terra1ala9d5sddzxf8jdgyd9m6s0jkwy5a724938zgwe9zmh5rwtyzzfql59par](https://terrasco.pe/mainnet/address/terra1ala9d5sddzxf8jdgyd9m6s0jkwy5a724938zgwe9zmh5rwtyzzfql59par) |
+| ASTRO CW20 converter pool (legacy, conversion closed) | `astroport-pair-converter` 1.1.0 | [terra1ala9d5sddzxf8jdgyd9m6s0jkwy5a724938zgwe9zmh5rwtyzzfql59par](https://terrasco.pe/mainnet/address/terra1ala9d5sddzxf8jdgyd9m6s0jkwy5a724938zgwe9zmh5rwtyzzfql59par) |
+
+<Admonition type="info" title="NOTE">
+  Bridged Neutron ASTRO (`ASTRO.ntrn`, `ibc/8D8A7F...`) converts 1:1 to Terra native ASTRO through the ASTRO converter until **2027-07-15 00:00 UTC**. See [ASTRO Token](./token).
+</Admonition>
 
 ### Neutron
 
@@ -64,7 +71,7 @@ Six Neutron pools that were drained in the September 2026 incident now run `astr
 | Incentives | `astroport-incentives` 1.4.0 | [neutron173fd8wpfzyqnfnpwq2zhtgdstujrjz2wkprkjfr6gqg4gknctjyq6m3tch](https://neutron.celat.one/neutron-1/contracts/neutron173fd8wpfzyqnfnpwq2zhtgdstujrjz2wkprkjfr6gqg4gknctjyq6m3tch) |
 | Vesting | `astroport-vesting` 1.4.0 | [neutron178d2p84ldlzcl53clc25uy6mx3trazxdy08akhjp3qf5chlmccgq6hv2pl](https://neutron.celat.one/neutron-1/contracts/neutron178d2p84ldlzcl53clc25uy6mx3trazxdy08akhjp3qf5chlmccgq6hv2pl) |
 | Builder unlock | `builder-unlock` 3.0.0 | [neutron1yfzj68we8q50mv2t37p4dqxwwz7d5uz0g54cgnsn8rwa0umnf3sqzz4g8y](https://neutron.celat.one/neutron-1/contracts/neutron1yfzj68we8q50mv2t37p4dqxwwz7d5uz0g54cgnsn8rwa0umnf3sqzz4g8y) |
-| Old IBC ASTRO to ASTRO converter pool (conversion no longer works) | `astroport-pair-converter` 1.1.0 | [neutron12gzdev6htsfvfu9hp220w6zjmf4gruwas4hpadtekpmm666xvpcs4fqucl](https://neutron.celat.one/neutron-1/contracts/neutron12gzdev6htsfvfu9hp220w6zjmf4gruwas4hpadtekpmm666xvpcs4fqucl) |
+| Old IBC ASTRO to ASTRO converter pool (legacy, conversion closed) | `astroport-pair-converter` 1.1.0 | [neutron12gzdev6htsfvfu9hp220w6zjmf4gruwas4hpadtekpmm666xvpcs4fqucl](https://neutron.celat.one/neutron-1/contracts/neutron12gzdev6htsfvfu9hp220w6zjmf4gruwas4hpadtekpmm666xvpcs4fqucl) |
 
 ## Protocol control
 

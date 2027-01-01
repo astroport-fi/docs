@@ -1,10 +1,10 @@
 # Tokenomics
 
-Under long-term support there are no ASTRO emissions and no governance token. Protocol fees are collected by the Maker on each chain: Neutron fees buy and burn ASTRO, and Terra fees are split between burning ASTRO, the Terra Development Fund and yASTRO stakers.
+Under long-term support there are no ASTRO emissions and no governance token. Protocol fees are collected by the Maker on each chain: Neutron fees buy and burn ASTRO, and Terra fees are split between burning ASTRO on Terra, LUNA buybacks for protocol and LP incentives, yASTRO stakers and the Terra Development Fund.
 
-- [**Maker**](./maker): collects pool fees, swaps them into a base asset and splits it across legs.
-- [**ASTRO Burner**](./astro-burner): the ASTRO denom admin on Neutron, which can only burn.
+- [**Maker**](./maker): collects pool fees, swaps them into a base asset and splits it across legs. On Terra, the legs burn ASTRO through the Terra ASTRO converter, send LUNA to the Contributors DAO (where the Pool Rewards Distributor can stream it to pools), deposit into yASTRO and send to the Terra Development Fund.
+- [**ASTRO Burner**](./astro-burner): the ASTRO denom admin on Neutron, which can only burn. On Terra, ASTRO is burned directly through the Terra ASTRO converter's `burn` endpoint.
 - [**yASTRO**](./yastro): stake ASTRO on Terra for yASTRO and earn a share of Terra fees.
 - [**Incentives**](./incentives): stake LP tokens and earn external incentive schedules.
 - [**Vesting**](./vesting): the schedules that funded ASTRO emissions, all ended.
-- [**xASTRO Staking (retired)**](./staking): what happened to xASTRO and the payout to holders.
+- [**xASTRO Staking (retired)**](./staking): the retired xASTRO staking contract.

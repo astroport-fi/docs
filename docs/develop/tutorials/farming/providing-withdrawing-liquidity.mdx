@@ -213,7 +213,7 @@ await signingClient.execute(
 
 ## Withdraw-only (Exit-only) Pools
 
-Six Neutron pools drained on 2026-09-22 were refilled with the returned assets and migrated to `astroport-pair-exit-only`. They accept balanced withdrawals only:
+Six Neutron pools run `astroport-pair-exit-only` and accept balanced withdrawals only:
 
 - `withdraw_liquidity` pays your share of every asset the pool holds, rounded down, and burns your LP tokens. `min_assets_to_receive` is enforced.
 - One-sided withdrawals (naming `assets`), deposits and swaps are refused.

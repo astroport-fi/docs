@@ -13,19 +13,14 @@ Astroport is in long-term support (LTS). The contracts on Terra (phoenix-1) and 
 - **Contracts and app stay live.** You can keep swapping, providing and withdrawing liquidity, staking LP tokens and claiming rewards as before.
 - **Security fixes come first.** Work on the protocol is limited to security, maintenance and what LTS itself needs. No new features are planned beyond that.
 - **Governance is retired.** There is no ASTRO, xASTRO or vxASTRO voting, no token holder proposals in the Assembly, no emissions voting and no tributes (bribes). Existing vxASTRO positions simply unwind through their normal unlock.
+- **xASTRO is retired.** xASTRO has no value and can't be redeemed, and xASTRO staking no longer accepts deposits or withdrawals. ASTRO staking today is [yASTRO](./yastro) on Terra.
 - **No ASTRO emissions.** ASTRO emissions to pools are zero. Anyone can still add external incentives to a pool (see [Astro Incentives](./astro-incentives)).
-- **Fees go to ASTRO burns, yASTRO stakers and development.** See [Where fees go](#where-fees-go) below.
+- **Fees go to ASTRO burns, LP incentives, yASTRO stakers and development.** See [Where fees go](#where-fees-go) below.
 - **Only Terra and Neutron are supported.** Sei, Injective, Osmosis and Terra Classic are no longer supported by Astroport.
 
-## September 2026 Neutron incident and recovery
+## Withdraw-only pools
 
-On 2026-09-22, a Neutron governance proposal (Neutron prop 9) took control of eight Astroport contracts on Neutron and drained 370.3M ASTRO from xASTRO staking, plus the assets of six pools. Neutron halted and restarted on 2026-09-25, and the funds were returned to a recovery multisig.
-
-The recovery was completed by 2026-11-03:
-
-- **xASTRO is retired.** xASTRO staking on Neutron was frozen and retired. It no longer accepts deposits or withdrawals, and xASTRO has no value and can't be redeemed.
-- **xASTRO holders were paid in ASTRO.** Every pre-incident xASTRO holder was paid at **1.3402 ASTRO per xASTRO** (exactly 370,318,691.388430 ASTRO / 276,322,268.374898 xASTRO, the rate at Neutron block 61,633,114, before the incident). 1,788 wallets on Neutron received 327.3M ASTRO (including refunds of 4.99M ASTRO to people who deposited after the incident) and 57 wallets on Terra received 47.9M ASTRO (balances at Terra block 22,948,000). Payments were sent automatically through the xASTRO payout contracts; nobody had to claim. xASTRO held through contracts (vaults, LP positions, ve3, Eclipse) was looked through and paid to the underlying wallets, and DAOs were paid at their own addresses. Both payouts are finished.
-- **The six drained pools are withdraw-only.** They were refilled with the returned assets and LPs can withdraw their share. These pools only allow balanced withdrawals: no swaps and no deposits.
+Six Neutron pools are withdraw-only (they run the exit-only pool contract): dATOM/USDC, NTRN/USDC, dATOM/ATOM, USDC/DYDX, wstETH/WETH and axlUSDC/USDC. They only allow balanced withdrawals: no swaps and no deposits.
 
 | Pool (Neutron) | Address |
 |---|---|
@@ -46,15 +41,16 @@ Each pool sends part of its trading fee to the Maker contract on its chain (see 
 
 **Neutron: burn only.** The Neutron Maker converts collected fees into NTRN, then buys ASTRO with 100% of it and deposits it into the ASTRO burner, which burns it.
 
-**Terra: burn, yASTRO and development.** The Terra Maker converts collected fees into USDC.inj, then splits them:
+**Terra: burn, incentives, yASTRO and development.** The Terra Maker converts collected fees into USDC.inj, then splits them:
 
 | Share | Where it goes |
 |---|---|
-| 25% | Bought into ASTRO and sent to Neutron, where it is burned by the ASTRO burner |
-| 25% | Deposited into [yASTRO](./yastro) and streamed to yASTRO stakers over the following week |
-| 50% | Sent to the Terra Astroport Development Fund, which pays for infrastructure and security |
+| 20% | Buys Terra native ASTRO and burns it directly on Terra through the ASTRO converter's `burn` endpoint |
+| 20% | Buys LUNA for protocol and LP incentives, routed to the Contributors DAO. The Pool Rewards Distributor contract can stream LUNA incentives to pools |
+| 20% | Deposited into [yASTRO](./yastro) and streamed to yASTRO stakers in USDC.inj over the following week |
+| 40% | Sent to the Terra Astroport Development Fund, which pays for infrastructure and security |
 
-Because ASTRO can no longer be minted and the Makers keep burning it, the ASTRO supply only goes down. See [Supply and Allocation](./astro-tokenomics/allocation).
+Because no new ASTRO can be minted on Neutron (the denom admin is the ASTRO burner, which can only burn) and the Makers keep buying and burning it, the ASTRO supply only goes down. Converting bridged Neutron ASTRO to Terra native ASTRO is supply-neutral: the bridged token is burned and the same amount is minted on Terra. See [Supply and Allocation](./astro-tokenomics/allocation).
 
 ## Who runs the protocol
 

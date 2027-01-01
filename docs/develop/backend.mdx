@@ -12,15 +12,18 @@ This section describes how pool yields are computed: from swap fees and from inc
 
 Swap events from Astroport pools are summed over the last 24 hours to get the pool's 24h volume, valued in USD at the time of each swap. The 24h volume is multiplied by the share of the swap fee that stays with liquidity providers to get 24h LP fees. Multiplying by 365 and dividing by the pool's liquidity gives the fee APR.
 
-The LP share of the fee is the pool's total fee minus the Maker's share:
+The LP share of the fee is the pool's total fee minus the Maker's share. The Maker share differs by chain and pool type:
 
 | Pool type | Total fee | Maker share | Fee kept by LPs |
 | --------- | --------- | ----------- | --------------- |
-| Constant product (xyk) | 0.30% | 33.33% | 0.20% |
-| Stableswap | 0.05% | 50% | 0.025% |
-| PCL | Dynamic (`mid_fee` to `out_fee`) | 50% | Half of the dynamic fee |
+| Constant product (xyk) | 0.30% | Terra 33.33%, Neutron 33.33% | Terra 0.20%, Neutron 0.20% |
+| Stableswap | 0.05% | Terra 33.33%, Neutron 50% | Terra 0.0333%, Neutron 0.025% |
+| Liquid staking (lsd) | Per pool `fee_bps`, 5 bps by default | Terra 33.33% | About two thirds of the pool fee |
+| PCL | Dynamic (`mid_fee` to `out_fee`) | Terra 33.33%, Neutron 50% | Terra two thirds of the dynamic fee, Neutron half of it |
 
-The live values are in the factory's `config` query (`pair_configs`: `total_fee_bps`, `maker_fee_bps`) and, for PCL pools, in the pool's `config`.
+On Terra every pool type sends one third of its fee to the Maker (`maker_fee_bps` 3333). On Neutron constant product pools send one third and stableswap and PCL pools send one half (`maker_fee_bps` 5000).
+
+The live values are in the factory's `config` query (`pair_configs`: `total_fee_bps`, `maker_fee_bps`) and, for PCL and liquid staking pools, in the pool's `config`.
 
 The APY assumes daily compounding:
 

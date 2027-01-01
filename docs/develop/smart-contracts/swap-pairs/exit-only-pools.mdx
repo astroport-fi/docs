@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 5
 ---
 
 import Admonition from '@theme/Admonition'
@@ -8,7 +8,7 @@ import Admonition from '@theme/Admonition'
 
 ## Overview
 
-`astroport-pair-exit-only` is the code a pool is migrated to when it must only allow balanced withdrawals. It was written for the six Neutron pools drained in the 2026-09-22 incident. Their balances had gone to zero while their LP supply was unchanged, so a small deposit would have minted almost all LP tokens and taken the refill, and swaps would have traded the refill at stale prices. The pools were migrated to this code, then refilled with the returned assets, so their LPs can withdraw their share.
+`astroport-pair-exit-only` is the contract a pool is migrated to when it must only allow balanced withdrawals, refusing deposits and swaps. A pool is migrated to this code when it must be wound down while its LPs withdraw their share.
 
 An exit-only pool:
 

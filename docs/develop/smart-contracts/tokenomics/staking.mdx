@@ -14,9 +14,7 @@ import Admonition from '@theme/Admonition'
 
 The xASTRO staking contract let ASTRO holders stake ASTRO for xASTRO. The ASTRO behind each xASTRO grew as the Maker sent part of the protocol's fees to the staking contract, and `leave` burned xASTRO for its share of the staked ASTRO. xASTRO was also the token used for Astroport governance, which is retired.
 
-On 2026-09-22 a Neutron governance proposal (Neutron prop 9) took control of eight Astroport contracts on Neutron and drained 370.3M ASTRO from xASTRO staking and six pools. Neutron halted and restarted on 2026-09-25, and the funds were returned to a recovery multisig.
-
-## What happened to the contract
+## The Neutron contract
 
 The Neutron staking contract was frozen and then migrated to `astroport-staking` 2.3.3:
 
@@ -24,24 +22,7 @@ The Neutron staking contract was frozen and then migrated to `astroport-staking`
 - The 2.3.3 migration's `withdraw_astro` option moved the contract's ASTRO out. After a withdrawal the contract is marked retired and stays paused for good: a later migration can't set another mode.
 - Its queries still answer, so past balances can be looked up.
 
-The Maker no longer sends anything to xASTRO staking. Under long-term support, Neutron fees are burned and a quarter of Terra fees goes to [yASTRO](./yastro) stakers. See [Maker](./maker).
-
-## Payout to xASTRO holders
-
-Every pre-incident xASTRO holder was paid in ASTRO at **1.3402 ASTRO per xASTRO** (exactly 370,318,691.388430 ASTRO / 276,322,268.374898 xASTRO, the rate at Neutron block 61,633,114, before the incident).
-
-- On Neutron, 1,788 wallets were paid 327.3M ASTRO, including refunds of 4.99M ASTRO to wallets that deposited after the incident.
-- On Terra, 57 wallets were paid 47.9M ASTRO, from balances at Terra block 22,948,000.
-- xASTRO held in contracts (vaults, LP positions, ve3, Eclipse) was looked through and paid to the underlying wallets. DAOs were paid at their own addresses.
-
-The payments were made with the `astroport-xastro-payout` 1.0.0 contracts. Each stores the Merkle root of a fixed `(address, amount)` list, pays each address at most once, and always pays the address in the leaf. Both payouts are finished.
-
-| Chain | Contract | Address |
-| :-- | :-- | :-- |
-| Neutron | xASTRO payout 1.0.0 | [neutron1rpuj6wuu9s3pg3jx9ejkpengdrrlrgxsgc0mzd5t8yl54wse78aqgwrqcf](https://neutron.celat.one/neutron-1/contracts/neutron1rpuj6wuu9s3pg3jx9ejkpengdrrlrgxsgc0mzd5t8yl54wse78aqgwrqcf) |
-| Terra | xASTRO payout 1.0.0 | [terra1xvth5fren7dqzr4dt92jfcexjszv9uxkalksnnwdg2plxq3yxw3sq7hue0](https://terrasco.pe/mainnet/address/terra1xvth5fren7dqzr4dt92jfcexjszv9uxkalksnnwdg2plxq3yxw3sq7hue0) |
-
-The payout contracts answer `{"config":{}}` (owner, sweep recipient, asset, Merkle root and total), `{"status":{}}` (`paid_total`, `paid_count`, `closed`) and `{"paid":{"address":"..."}}` (the amount paid to an address, or `null`).
+The Maker no longer sends anything to xASTRO staking. Under long-term support, Neutron fees are burned and 20% of Terra fees goes to [yASTRO](./yastro) stakers. See [Maker](./maker).
 
 ## The older Terra CW20 staking
 
@@ -59,4 +40,3 @@ Before ASTRO moved to Neutron, xASTRO staking ran on Terra as a CW20 contract (`
 ## Links
 
 - **Staking contract repo:** https://github.com/astroport-fi/astroport-core/tree/main/contracts/tokenomics/staking
-- **Payout contract repo:** https://github.com/astroport-fi/astroport-core/tree/main/contracts/tokenomics/xastro_payout
