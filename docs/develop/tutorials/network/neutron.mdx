@@ -2,11 +2,17 @@
 sidebar_position: 3
 ---
 
+import Admonition from '@theme/Admonition'
+
 # Neutron
+
+<Admonition type="warning" title="Neutron deprecation">
+Astroport's Neutron deployment is being deprecated. Neutron LPs should unstake and withdraw liquidity, and Neutron ASTRO holders should bridge to Terra and convert 1:1 to Terra native ASTRO before **2027-07-15 00:00 UTC**. See [Long-Term Support](/docs/learn/long-term-support).
+</Admonition>
 
 ## Overview
 
-Neutron (chain ID `neutron-1`) is one of the two chains Astroport runs on. The tutorials use [CosmJS](https://github.com/cosmos/cosmjs), which works with Neutron's default settings.
+Neutron (chain ID `neutron-1`) is one of the chains Astroport has contracts deployed on (being deprecated in favor of Terra). The tutorials use [CosmJS](https://github.com/cosmos/cosmjs), which works with Neutron's default settings.
 
 | Setting | Value |
 | ------- | ----- |
@@ -78,7 +84,7 @@ const result = await signingClient.execute(
 );
 ```
 
-Some Neutron pools are withdraw-only (exit-only) and refuse swaps and deposits. See [Providing/Withdrawing Liquidity](../farming/providing-withdrawing-liquidity#withdraw-only-exit-only-pools) for the list.
+Pools migrated to `astroport-pair-exit-only` on Neutron are withdraw-only and refuse swaps and deposits. See [Providing/Withdrawing Liquidity](../farming/providing-withdrawing-liquidity#withdraw-only-exit-only-pools) for how to withdraw from them.
 
 ## Links
 

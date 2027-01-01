@@ -14,7 +14,7 @@ Expand your developer skills and explore Astroport's code base with detailed exp
 
 ## Astroport in Long-term Support
 
-Astroport is in [long-term support](/docs/learn/long-term-support). Its contracts and the app stay live on **Terra** (`phoenix-1`) and **Neutron** (`neutron-1`), security fixes come first, and no new features are added beyond what long-term support needs. Other chains are no longer supported. Testnet deployments are not maintained.
+Astroport is in [long-term support](/docs/learn/long-term-support). Its active deployment is on **Terra** (`phoenix-1`), while **Neutron** (`neutron-1`) is being deprecated. Security fixes come first, and no new features are added beyond what long-term support needs. Other chains are no longer supported. Testnet deployments are not maintained.
 
 What this means when you build on Astroport:
 
@@ -22,7 +22,7 @@ What this means when you build on Astroport:
 - **No ASTRO emissions.** The [Incentives](/docs/develop/smart-contracts/tokenomics/incentives) contract still pays rewards to staked LP tokens, but only from external incentive schedules that anyone can add.
 - **Fees go to the burn and to yASTRO.** The [Maker](/docs/develop/smart-contracts/tokenomics/maker) collects the protocol's share of swap fees. On Neutron it buys ASTRO and sends it to the [ASTRO burner](/docs/develop/smart-contracts/tokenomics/astro-burner), which burns it. On Terra it splits the fees four ways: 20% buys Terra native ASTRO and burns it on Terra through the [Terra ASTRO converter](/docs/develop/smart-contracts/token), 20% buys LUNA for protocol and LP incentives, 20% goes to [yASTRO](/docs/develop/smart-contracts/tokenomics/yastro) stakers in USDC.inj and 40% goes to the Terra Development Fund. ASTRO supply only goes down: the Neutron ASTRO burner can only burn, and the Terra ASTRO converter only mints Terra native ASTRO 1:1 against bridged Neutron ASTRO, which it burns.
 - **Governance is retired.** There is no ASTRO, xASTRO or vxASTRO voting, no emissions voting and no tributes. xASTRO is retired and can't be redeemed.
-- **Some pools are exit-only.** A few Neutron pools accept balanced withdrawals only (see [Providing/Withdrawing Liquidity](/docs/develop/tutorials/farming/providing-withdrawing-liquidity#withdraw-only-exit-only-pools)).
-- **Bridged Neutron ASTRO converts to Terra native ASTRO 1:1 until 2027-07-15 00:00 UTC.** After that the bridge denom can no longer be converted. See [ASTRO Token](/docs/develop/smart-contracts/token).
+- **Some pools are exit-only.** Pools migrated to `astroport-pair-exit-only` (including Neutron pools being wound down as Neutron is deprecated) accept balanced withdrawals only (see [Providing/Withdrawing Liquidity](/docs/develop/tutorials/farming/providing-withdrawing-liquidity#withdraw-only-exit-only-pools)).
+- **Neutron is being deprecated; bridged Neutron ASTRO converts to Terra native ASTRO 1:1 until 2027-07-15 00:00 UTC.** After that the bridged denom can no longer be converted. See [ASTRO Token](/docs/develop/smart-contracts/token).
 
 Every live contract address is on the [Contract Addresses](/docs/develop/smart-contracts/contract-addresses) page.

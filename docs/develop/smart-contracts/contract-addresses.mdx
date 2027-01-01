@@ -6,10 +6,10 @@ import Admonition from "@theme/Admonition";
 
 # Contract Addresses
 
-Astroport runs on Terra (`phoenix-1`) and Neutron (`neutron-1`). Both deployments are in long-term support: the contracts stay live, and changes are limited to security fixes and maintenance. Versions are the `cw2` contract versions reported on chain.
+Astroport's active deployment is on Terra (`phoenix-1`); Neutron (`neutron-1`) is being deprecated. Both deployments are in long-term support, with changes limited to security fixes and maintenance. Versions are the `cw2` contract versions reported on chain.
 
 <Admonition type="info" title="NOTE">
-  Testnet deployments are no longer maintained. Astroport no longer supports Sei, Injective, Osmosis or Terra Classic.
+  Neutron (`neutron-1`) is being deprecated — Neutron LPs should withdraw liquidity and Neutron ASTRO holders should bridge to Terra and convert 1:1 to Terra native ASTRO before 2027-07-15 00:00 UTC. Testnet deployments are no longer maintained. Astroport no longer supports Sei, Injective, Osmosis or Terra Classic.
 </Admonition>
 
 ## Core
@@ -38,7 +38,7 @@ Astroport runs on Terra (`phoenix-1`) and Neutron (`neutron-1`). Both deployment
 
 Pools are not listed here. Every pool created through the factory can be looked up with the factory's [`pair`](./factory#pair) and [`pairs`](./factory#pairs) queries, and each pool reports its own address, assets, LP token and type with its `pair {}` query.
 
-A few Neutron pools run `astroport-pair-exit-only` 1.0.0: they only allow balanced withdrawals. The migration keeps their stored cw2 version, so they still report the pool contract they ran before. See [Exit-only pools](./swap-pairs/exit-only-pools).
+Pools migrated to `astroport-pair-exit-only` 1.0.0 (including Neutron pools being wound down as Neutron is deprecated) only allow balanced withdrawals. The migration keeps their stored cw2 version, so they still report the pool contract they ran before. See [Exit-only pools](./swap-pairs/exit-only-pools).
 
 ## Tokenomics
 

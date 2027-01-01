@@ -15,13 +15,13 @@ Find some of the most frequently asked questions around Astroport. Do you still 
 ### What does long-term support (LTS) mean?
 
 <Admonition type="info" title="NOTE">
-    The Astroport contracts on Terra and Neutron and the app at app.astroport.fi stay live. Security fixes come first, and no new features are planned beyond what LTS needs. Governance is retired and there are no ASTRO emissions. Protocol fees go to ASTRO burns, LP incentives, yASTRO stakers and the Development Fund. Read more in [Long-Term Support](/docs/learn/long-term-support).
+    Astroport's active deployment on Terra (`phoenix-1`) and the app at app.astroport.fi stay live, while Neutron (`neutron-1`) is being deprecated. Security fixes come first, and no new features are planned beyond what LTS needs. Governance is retired and there are no ASTRO emissions. Protocol fees go to ASTRO burns, LP incentives, yASTRO stakers and the Development Fund. Read more in [Long-Term Support](/docs/learn/long-term-support).
 </Admonition>
 
 ### Which chains does Astroport support?
 
 <Admonition type="info" title="NOTE">
-    Terra (phoenix-1) and Neutron (neutron-1). Sei, Injective, Osmosis and Terra Classic are no longer supported by Astroport.
+    Terra (`phoenix-1`) is Astroport's active deployment. Neutron (`neutron-1`) is being deprecated — Neutron LPs should withdraw liquidity and Neutron ASTRO holders should bridge to Terra and convert 1:1 to Terra native ASTRO before 2027-07-15 00:00 UTC. Sei, Injective, Osmosis and Terra Classic are no longer supported by Astroport.
 </Admonition>
 
 ### Who runs Astroport now?
@@ -125,7 +125,7 @@ Find some of the most frequently asked questions around Astroport. Do you still 
 ### What is a withdraw-only pool?
 
 <Admonition type="info" title="NOTE">
-    Some Neutron pools are withdraw-only (exit-only). They allow balanced withdrawals only, with no swaps and no deposits. If your LP tokens are staked in Incentives, unstake them first, then withdraw your share of every asset the pool holds. See [Long-Term Support](/docs/learn/long-term-support#withdraw-only-pools).
+    Pools migrated to the exit-only contract (`astroport-pair-exit-only`) — including Neutron pools being wound down as Neutron is deprecated — are withdraw-only. They allow balanced withdrawals only, with no swaps and no deposits. If your LP tokens are staked in Incentives, unstake them first, then withdraw your share of every asset the pool holds. See [Long-Term Support](/docs/learn/long-term-support#withdraw-only-pools).
 </Admonition>
 
 ### Does the protocol mitigate frontrunning?
